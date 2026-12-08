@@ -1,0 +1,759 @@
+[
+  {
+    "order": null,
+    "marked_diameter": 4,
+    "stem": "eight-marked-distance-four-exact",
+    "clauses": 581997,
+    "actions": 562003,
+    "archive": "marked-diameter.zip",
+    "files": {
+      "eight-marked-distance-four-exact.cnf": {
+        "bytes": 15367645,
+        "sha256": "2379b1a1405fbd55dfbe09b9dc4225bd7964717a1f972362456858ebc05898ad"
+      },
+      "eight-marked-distance-four-exact.lrat": {
+        "bytes": 47156251,
+        "sha256": "cffd1694da3798305412ba2b520df9a3566541764a1cde036da25c4b6837f747"
+      },
+      "eight-marked-distance-four-exact.log": {
+        "bytes": 97,
+        "sha256": "9eaf9991c7caa229e7c5c71e55c043126298128121f509be703fd328a605e4d6"
+      }
+    }
+  },
+  {
+    "order": null,
+    "marked_diameter": "at most 3",
+    "stem": "eight-marked-distance-three",
+    "clauses": 128608,
+    "actions": 173357,
+    "archive": "marked-diameter.zip",
+    "files": {
+      "eight-marked-distance-three.cnf": {
+        "bytes": 3246545,
+        "sha256": "2d4447a0e2ce4eab9b9e6f95b8fdbca7b0b7005d0055a3d379f3e9f69ac01682"
+      },
+      "eight-marked-distance-three.lrat": {
+        "bytes": 10872105,
+        "sha256": "89e44af6857cf4185f72ea51e8c0700af054c8d8004d556aefaa0e4d97c37dfa"
+      },
+      "eight-marked-distance-three.log": {
+        "bytes": 92,
+        "sha256": "2ed5f4b375257444dc1f8549c3c82e11ea42ac0036c3ab8bac4d5b35be7bf6de"
+      }
+    }
+  },
+  {
+    "order": 12,
+    "marked_diameter": 5,
+    "stem": "d5-n12-s8-m5-minimal",
+    "clauses": 63085,
+    "actions": 23876,
+    "archive": "order-12.zip",
+    "files": {
+      "d5-n12-s8-m5-minimal.cnf": {
+        "bytes": 989066,
+        "sha256": "9bbca77a34cf68f00ece57866c8a926106e251576c1910370e770b9599ab7901"
+      },
+      "d5-n12-s8-m5-minimal.lrat": {
+        "bytes": 7023357,
+        "sha256": "aa9963e6fb2d63b13bd6e9ba6ea3f04185cffefeeab7d5b62f3e572c3c70d710"
+      },
+      "d5-n12-s8-m5-minimal.log": {
+        "bytes": 83,
+        "sha256": "eadd7cc535d6f2986ab7cbe0cd99eb7d5fca5236ece5295b18584b2347e05efb"
+      }
+    }
+  },
+  {
+    "order": 13,
+    "marked_diameter": 5,
+    "stem": "d6-n13-s8-m5-minimal",
+    "clauses": 117770,
+    "actions": 265618,
+    "archive": "order-13.zip",
+    "files": {
+      "d6-n13-s8-m5-minimal.cnf": {
+        "bytes": 1934942,
+        "sha256": "1931f1daedc196cf3b988bf0a3ef0c3b205887baa6bfb2e4f18ef5a55e1944f7"
+      },
+      "d6-n13-s8-m5-minimal.lrat": {
+        "bytes": 49505732,
+        "sha256": "d56ae39612a21c38301714f1de68164e3fcb3982ec760a4c733cc4221ef982f6"
+      },
+      "d6-n13-s8-m5-minimal.log": {
+        "bytes": 85,
+        "sha256": "75bd76815de5f20e1891d231aeb9152ee8f0901a8ac3e0bf73da3143df7e11ac"
+      }
+    }
+  },
+  {
+    "order": 13,
+    "marked_diameter": 6,
+    "stem": "d6-n13-s8-m6-minimal",
+    "clauses": 117771,
+    "actions": 136670,
+    "archive": "order-13.zip",
+    "files": {
+      "d6-n13-s8-m6-minimal.cnf": {
+        "bytes": 1934864,
+        "sha256": "1765950e854801a087540854f05e821fa81a48d0e9a3b8f2760535be79577f1a"
+      },
+      "d6-n13-s8-m6-minimal.lrat": {
+        "bytes": 20901117,
+        "sha256": "35eb795656276cab2a146477cdeb571c8cc78e70b065c7d32d5d9ead2c4666fe"
+      },
+      "d6-n13-s8-m6-minimal.log": {
+        "bytes": 85,
+        "sha256": "88cc46719df7e648016830b6f8662ff98cb115864051f927ddb7ba436e570396"
+      }
+    }
+  },
+  {
+    "order": 14,
+    "marked_diameter": 5,
+    "stem": "d7-n14-s8-m5-minimal",
+    "clauses": 203123,
+    "actions": 699660,
+    "archive": "order-14.zip",
+    "files": {
+      "d7-n14-s8-m5-minimal.cnf": {
+        "bytes": 3470206,
+        "sha256": "13bc3e22277587a997857932c94f1ce8f34698272f4464039a5bb094b7c15465"
+      },
+      "d7-n14-s8-m5-minimal.lrat": {
+        "bytes": 332674361,
+        "sha256": "db7b540206c771a0c8f7a06d75cb82bb4f6abda53f8128c0daf4e5b3d082d9af"
+      },
+      "d7-n14-s8-m5-minimal.log": {
+        "bytes": 85,
+        "sha256": "52b3a7aec74a54fac1ec5980f76b2e4e6a88cce1ab4d4083477dd345d105746b"
+      }
+    }
+  },
+  {
+    "order": 14,
+    "marked_diameter": 6,
+    "stem": "d7-n14-s8-m6-minimal",
+    "clauses": 203123,
+    "actions": 370899,
+    "archive": "order-14.zip",
+    "files": {
+      "d7-n14-s8-m6-minimal.cnf": {
+        "bytes": 3470203,
+        "sha256": "d1840040ad138eac442090c56352c2d5614c4206a1b56373ee433aba91e637c8"
+      },
+      "d7-n14-s8-m6-minimal.lrat": {
+        "bytes": 114213733,
+        "sha256": "cf4180e13ae3a3f03a921f32c59bd7a81ac78428b0f3b0d54e0da69f1c8ecab4"
+      },
+      "d7-n14-s8-m6-minimal.log": {
+        "bytes": 85,
+        "sha256": "ae2a96d6620c91eeee54ef700f91134a8ccb4fa514e85809097f0443f62f90ce"
+      }
+    }
+  },
+  {
+    "order": 14,
+    "marked_diameter": 7,
+    "stem": "d7-n14-s8-m7-minimal",
+    "clauses": 203124,
+    "actions": 203910,
+    "archive": "order-14.zip",
+    "files": {
+      "d7-n14-s8-m7-minimal.cnf": {
+        "bytes": 3470125,
+        "sha256": "084e1d04a76ee6aa1f38fd320032b7942fad133187722b913ab8c4a4677f2162"
+      },
+      "d7-n14-s8-m7-minimal.lrat": {
+        "bytes": 40912062,
+        "sha256": "c9191f245a4b25f9a180da06902a6010c385e79e96acc5ada3265c3f8d7b4a77"
+      },
+      "d7-n14-s8-m7-minimal.log": {
+        "bytes": 85,
+        "sha256": "9f3df2d24a163bf58c6590a9b268e374454dd43dccca5a82a3fe20b5c7ad8de0"
+      }
+    }
+  },
+  {
+    "order": 15,
+    "marked_diameter": 5,
+    "stem": "d8-n15-s8-m5-minimal-lex",
+    "clauses": 330302,
+    "actions": 522861,
+    "archive": "order-15.zip",
+    "files": {
+      "d8-n15-s8-m5-minimal-lex.cnf": {
+        "bytes": 5729641,
+        "sha256": "a766c37096817862e68d73063de1deee40a9d0682c31921f21532c941a8a11c1"
+      },
+      "d8-n15-s8-m5-minimal-lex.lrat": {
+        "bytes": 218083743,
+        "sha256": "d38d20420b9b41e191f735dfafcf1b14d0e327220e5fe5e1c4981ec41a82500c"
+      },
+      "d8-n15-s8-m5-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "2e6e4be618cd78768e1de518b9d83b3f40b593023777f4b8009ce66f39cd1978"
+      }
+    }
+  },
+  {
+    "order": 15,
+    "marked_diameter": 6,
+    "stem": "d8-n15-s8-m6-minimal-lex",
+    "clauses": 330268,
+    "actions": 394897,
+    "archive": "order-15.zip",
+    "files": {
+      "d8-n15-s8-m6-minimal-lex.cnf": {
+        "bytes": 5729039,
+        "sha256": "dc8041c5bb26748769660e8f0f783ba00d475af077af23efe819b073d1f624f5"
+      },
+      "d8-n15-s8-m6-minimal-lex.lrat": {
+        "bytes": 116969350,
+        "sha256": "3574feee5e7db0363a188879cc6eca69955d48dafd01b436d8f9199d9d5a9a84"
+      },
+      "d8-n15-s8-m6-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "7c71c323737c90306430db75376b9b3ef10745d869de701f0f08fa4f4e61b1b9"
+      }
+    }
+  },
+  {
+    "order": 15,
+    "marked_diameter": 7,
+    "stem": "d8-n15-s8-m7-minimal",
+    "clauses": 330022,
+    "actions": 630320,
+    "archive": "order-15.zip",
+    "files": {
+      "d8-n15-s8-m7-minimal.cnf": {
+        "bytes": 5724968,
+        "sha256": "c6f590d638ca613c4496943eb21503b65f16308b9e0c97139c20b66f1b3afbb1"
+      },
+      "d8-n15-s8-m7-minimal.lrat": {
+        "bytes": 260346982,
+        "sha256": "3d5fa3d68429cf5d8d8dd105537a0958ef7e118d6927f2d1779e7a7240d41a4f"
+      },
+      "d8-n15-s8-m7-minimal.log": {
+        "bytes": 85,
+        "sha256": "28d02d63bb917681a707367cab48b672e62b0fc0b0a987ce5a38dd70ff0b219a"
+      }
+    }
+  },
+  {
+    "order": 15,
+    "marked_diameter": 8,
+    "stem": "d8-n15-s8-m8-minimal",
+    "clauses": 330023,
+    "actions": 431304,
+    "archive": "order-15.zip",
+    "files": {
+      "d8-n15-s8-m8-minimal.cnf": {
+        "bytes": 5724862,
+        "sha256": "4f830c0bf2cd20ac5c0e4558acb11ff4a67ee19e73fc606f941918c5c81ddbb0"
+      },
+      "d8-n15-s8-m8-minimal.lrat": {
+        "bytes": 101336864,
+        "sha256": "6b86f1fe58b0c46c67383f13cc4933e6d57019a6269da12bfbcdf44f13ef5c27"
+      },
+      "d8-n15-s8-m8-minimal.log": {
+        "bytes": 85,
+        "sha256": "51c6a202d6163196c8a7bbccf61bdf0609fc5480b7a45d496477dc24ed0f9a99"
+      }
+    }
+  },
+  {
+    "order": 16,
+    "marked_diameter": 5,
+    "stem": "d9-n16-s8-m5-minimal-lex",
+    "clauses": 511959,
+    "actions": 803709,
+    "archive": "order-16.zip",
+    "files": {
+      "d9-n16-s8-m5-minimal-lex.cnf": {
+        "bytes": 9187267,
+        "sha256": "facfbecbaf5ad732c10e1a0e91015c6ca6a23dbec01ac8bdc7e9fe07201aff93"
+      },
+      "d9-n16-s8-m5-minimal-lex.lrat": {
+        "bytes": 494072083,
+        "sha256": "e7b38ff4d6f4070974c600e38a5e55176334106b6a210f75156d9fc5183b91f7"
+      },
+      "d9-n16-s8-m5-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "1bac70376e981bea9cd9ada643c8e35cfba0785b475d8bbec23ad2b7fdf5a384"
+      }
+    }
+  },
+  {
+    "order": 16,
+    "marked_diameter": 6,
+    "stem": "d9-n16-s8-m6-minimal-lex",
+    "clauses": 511919,
+    "actions": 696495,
+    "archive": "order-16.zip",
+    "files": {
+      "d9-n16-s8-m6-minimal-lex.cnf": {
+        "bytes": 9186527,
+        "sha256": "c7a7e43e277c166de52cb7b757e73d876741ef189fad6469c98136ba7392d481"
+      },
+      "d9-n16-s8-m6-minimal-lex.lrat": {
+        "bytes": 408676847,
+        "sha256": "5349883a1a5aae4b1fb101f8bb1109ae6dbd8d887e829cac4a6eba024d07a360"
+      },
+      "d9-n16-s8-m6-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "aeed983b595379a537ac0299a25a5c75dbc3a66c3dbe4991c5713081a7e01c51"
+      }
+    }
+  },
+  {
+    "order": 16,
+    "marked_diameter": 7,
+    "stem": "d9-n16-s8-m7-minimal-lex",
+    "clauses": 511879,
+    "actions": 526055,
+    "archive": "order-16.zip",
+    "files": {
+      "d9-n16-s8-m7-minimal-lex.cnf": {
+        "bytes": 9185781,
+        "sha256": "ae0db58c0ab960e461908906b92853f3c5f0faa4c83fcac8b5d4bfe60f0f0408"
+      },
+      "d9-n16-s8-m7-minimal-lex.lrat": {
+        "bytes": 155443501,
+        "sha256": "362a3cab54422bc406abe2836a88be6521248a1951e10c6da02e43ba08239105"
+      },
+      "d9-n16-s8-m7-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "24e8f4fa40e63ee548305d489005b748af734122661203a25700c77116462384"
+      }
+    }
+  },
+  {
+    "order": 16,
+    "marked_diameter": 8,
+    "stem": "d9-n16-s8-m8-minimal-lex",
+    "clauses": 511839,
+    "actions": 410876,
+    "archive": "order-16.zip",
+    "files": {
+      "d9-n16-s8-m8-minimal-lex.cnf": {
+        "bytes": 9185024,
+        "sha256": "1d6b16474cc00f72a1a1c068d91653b47d5ec459a79eaa7d297bc8ea6b566364"
+      },
+      "d9-n16-s8-m8-minimal-lex.lrat": {
+        "bytes": 75748752,
+        "sha256": "100db2939015f054b960dbce585f8e469af0062667ed160954b6aac4b014df05"
+      },
+      "d9-n16-s8-m8-minimal-lex.log": {
+        "bytes": 89,
+        "sha256": "78a4676e6880a326cfdd9e1c8d328b338d2aa5679eda083bbf63e641eb06ea7f"
+      }
+    }
+  },
+  {
+    "order": 17,
+    "marked_diameter": 6,
+    "stem": "d10-n17-s8-m6-minimal-lex-route",
+    "clauses": 778291,
+    "actions": 1116892,
+    "archive": "order-17.zip",
+    "files": {
+      "d10-n17-s8-m6-minimal-lex-route.cnf": {
+        "bytes": 14317162,
+        "sha256": "9e5d73c8d993a1c4deb2371ffd487c9750d723a11175e835bfb84a52623f9e54"
+      },
+      "d10-n17-s8-m6-minimal-lex-route.lrat": {
+        "bytes": 867988319,
+        "sha256": "143861907878b1110a524c8f7ffc9cc50bd138a355b47dea4291011f2f17e54b"
+      },
+      "d10-n17-s8-m6-minimal-lex-route.log": {
+        "bytes": 97,
+        "sha256": "b6c12cfe3294d19f028a9d80b2f22940edd5b1b7d2323804d0a584153c08ae51"
+      }
+    }
+  },
+  {
+    "order": 17,
+    "marked_diameter": 7,
+    "stem": "d10-n17-s8-m7-minimal-lex-route",
+    "clauses": 776858,
+    "actions": 781346,
+    "archive": "order-17.zip",
+    "files": {
+      "d10-n17-s8-m7-minimal-lex-route.cnf": {
+        "bytes": 14289646,
+        "sha256": "30ad7107089a10d04afe5826bd41d710e940d3552841ae5c26dcc1397bf57260"
+      },
+      "d10-n17-s8-m7-minimal-lex-route.lrat": {
+        "bytes": 420284548,
+        "sha256": "975dc4a753fc4e3ad23985fd0d7bba7224dbcd6aeb03d0536b3933fc411b6cb4"
+      },
+      "d10-n17-s8-m7-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "7db0bed74b9f3823d6ac9cefbace1dbf030b829548b860a47f2c0b3f60ede5b7"
+      }
+    }
+  },
+  {
+    "order": 17,
+    "marked_diameter": 8,
+    "stem": "d10-n17-s8-m8-minimal-lex-route",
+    "clauses": 774747,
+    "actions": 705762,
+    "archive": "order-17.zip",
+    "files": {
+      "d10-n17-s8-m8-minimal-lex-route.cnf": {
+        "bytes": 14249178,
+        "sha256": "6b4151967f05f3ec00b98548f35c5eb8563577c49bd7bb07ce6e289298c14ea5"
+      },
+      "d10-n17-s8-m8-minimal-lex-route.lrat": {
+        "bytes": 199392383,
+        "sha256": "ce9f8e38db3079243ebd97841b913e8283004a5fa32e2e173a1b434276d53d85"
+      },
+      "d10-n17-s8-m8-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "bc65b141aa1b2c3d3b95bfd7a31e41a472aafd094e69ef6a9bcce07f5ce41c36"
+      }
+    }
+  },
+  {
+    "order": 17,
+    "marked_diameter": 9,
+    "stem": "d10-n17-s8-m9-minimal-lex-route",
+    "clauses": 772366,
+    "actions": 519315,
+    "archive": "order-17.zip",
+    "files": {
+      "d10-n17-s8-m9-minimal-lex-route.cnf": {
+        "bytes": 14203696,
+        "sha256": "fc34c6a39ceecd61907deb43f06ca39695266b163a1731d969bcd06ea56bab32"
+      },
+      "d10-n17-s8-m9-minimal-lex-route.lrat": {
+        "bytes": 65755715,
+        "sha256": "78908d271f17570ea0670449178b57f46d8f086f70ea907dd7528f2e5209ed58"
+      },
+      "d10-n17-s8-m9-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "9cee8a087fcf378accf10de6eadb2681d009aa9d6f9ff227849af14c113b1ff0"
+      }
+    }
+  },
+  {
+    "order": 17,
+    "marked_diameter": 5,
+    "stem": "d8-n17-s8-m5-minimal-lex-route",
+    "clauses": 510929,
+    "actions": 1432530,
+    "archive": "order-17.zip",
+    "files": {
+      "d8-n17-s8-m5-minimal-lex-route.cnf": {
+        "bytes": 9146939,
+        "sha256": "f8b0919b2fa8e5b5d484aa4078bef1eddda8784777d722cc8423243b9fad1971"
+      },
+      "d8-n17-s8-m5-minimal-lex-route.lrat": {
+        "bytes": 831151075,
+        "sha256": "32b929a55444951009f2257c54d0fc281a92b2a9c047a8bb6991e47fef8c2a35"
+      },
+      "d8-n17-s8-m5-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "4a0defd024eb9a2153f490b97227d45717700e85d8eec80e35ecf0c62f91c49e"
+      }
+    }
+  },
+  {
+    "order": 18,
+    "marked_diameter": 10,
+    "stem": "d10-n18-s8-m10-minimal-lex-route",
+    "clauses": 927868,
+    "actions": 625262,
+    "archive": "order-18.zip",
+    "files": {
+      "d10-n18-s8-m10-minimal-lex-route.cnf": {
+        "bytes": 17192428,
+        "sha256": "82fd65f2141956c2c6d324a435b473a487f94ffec65d21fd06af7522114c528c"
+      },
+      "d10-n18-s8-m10-minimal-lex-route.lrat": {
+        "bytes": 34779509,
+        "sha256": "3b109c6f29d801e63e27b12fee2bab74baed7f8a660a25ed477075d1e5ee5f4f"
+      },
+      "d10-n18-s8-m10-minimal-lex-route.log": {
+        "bytes": 97,
+        "sha256": "6a9911b581efa848443e8adf940f77274c8eec21b7ccdb22655dda9db6ff7f65"
+      }
+    }
+  },
+  {
+    "order": 18,
+    "marked_diameter": 7,
+    "stem": "d10-n18-s8-m7-minimal-lex-route-deg5-local",
+    "clauses": 984298,
+    "actions": 1276555,
+    "archive": "order-18.zip",
+    "files": {
+      "d10-n18-s8-m7-minimal-lex-route-deg5-local.cnf": {
+        "bytes": 19282450,
+        "sha256": "18936f39ed9fe1551a01debdf48ffe220f40f63adaba4772cd8796cc7c85266c"
+      },
+      "d10-n18-s8-m7-minimal-lex-route-deg5-local.lrat": {
+        "bytes": 564324557,
+        "sha256": "c4646c109360b2722e6a088f1f93fddfcbf2bb287ef893bba28d1d9929a0118c"
+      },
+      "d10-n18-s8-m7-minimal-lex-route-deg5-local.log": {
+        "bytes": 108,
+        "sha256": "a7341064acd2e573e7b0639bdd23f9dc790db89dd567dd5a9991bf509a709b3f"
+      }
+    }
+  },
+  {
+    "order": 18,
+    "marked_diameter": 8,
+    "stem": "d10-n18-s8-m8-minimal-lex-route",
+    "clauses": 933718,
+    "actions": 978947,
+    "archive": "order-18.zip",
+    "files": {
+      "d10-n18-s8-m8-minimal-lex-route.cnf": {
+        "bytes": 17304330,
+        "sha256": "155bfb029f85c8be129fde9839fe783643d291a9a4cab5ebb64c5e795ef1f7bb"
+      },
+      "d10-n18-s8-m8-minimal-lex-route.lrat": {
+        "bytes": 271159958,
+        "sha256": "d678f06e63b07a3df7271c440e6aa86efe1680fdffbac98f32be2d707333db19"
+      },
+      "d10-n18-s8-m8-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "adb4bf4e0718145ec33f78d0eeb44da248778ccb189fa3e221b0efa92c989dda"
+      }
+    }
+  },
+  {
+    "order": 18,
+    "marked_diameter": 9,
+    "stem": "d10-n18-s8-m9-minimal-lex-route",
+    "clauses": 930842,
+    "actions": 771659,
+    "archive": "order-18.zip",
+    "files": {
+      "d10-n18-s8-m9-minimal-lex-route.cnf": {
+        "bytes": 17249296,
+        "sha256": "fae9198767ecf3ec4ecece8ae3f25da46e78f63f4d8ae576aa5c0364bf234c3a"
+      },
+      "d10-n18-s8-m9-minimal-lex-route.lrat": {
+        "bytes": 112380399,
+        "sha256": "08659adcb444bc4c86256b021f571487efac29082a6ea125a504e297dfef47e4"
+      },
+      "d10-n18-s8-m9-minimal-lex-route.log": {
+        "bytes": 96,
+        "sha256": "ddead83730adee3610355ee366611cf40123676e34c5878d1e116154f0fe8702"
+      }
+    }
+  },
+  {
+    "order": 18,
+    "marked_diameter": 5,
+    "stem": "d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 849644,
+    "actions": 1209796,
+    "archive": "order-18.zip",
+    "files": {
+      "d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 16760125,
+        "sha256": "a1e73d244b2d3c5d9ff8dadd9bf2f66401e8f78bb6c33da720130054d44478ad"
+      },
+      "d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 145287200,
+        "sha256": "bd53d1676e9c361b9327b7f725e956beef30c188358c9e844c3755dec103acb8"
+      },
+      "d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 121,
+        "sha256": "ffc5499c39c04ffe8a48e7005767b7347afefb1bd286d378d80c194ef60b96ed"
+      }
+    },
+    "leaf_intervals": false
+  },
+  {
+    "order": 18,
+    "marked_diameter": 6,
+    "stem": "d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 849753,
+    "actions": 1493843,
+    "archive": "order-18.zip",
+    "files": {
+      "d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 16761636,
+        "sha256": "ff6898c97f38b6eacadfbdd663ce64e4b048deb8686b62312c9fe620711b5d18"
+      },
+      "d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 286617202,
+        "sha256": "619a3ff26e9f91f72b0cea351780e04f4c3e111a134f8c47fc443bae254ce389"
+      },
+      "d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 121,
+        "sha256": "cb838a9a7a228cf20d8f64f0d6d6a5e928c03d6cd6838af879c6223345cd2256"
+      }
+    },
+    "leaf_intervals": false
+  },
+  {
+    "order": 19,
+    "marked_diameter": 5,
+    "stem": "d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1221618,
+    "actions": 1604272,
+    "archive": "order-19.zip",
+    "files": {
+      "d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 24550723,
+        "sha256": "250f4cae6f00e54631fe7c1fed6b9b573f98133cf1b559a654c3b53e450702f7"
+      },
+      "d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 177229760,
+        "sha256": "8416cb88bbade7fe7077b19ef3eb65f77ec6ae3e4960ff4485d74c53d6b271c2"
+      },
+      "d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 123,
+        "sha256": "fc5546f5ef932290e105f997e0a17c83a7296d46d126f4073dfed14c0b05fac2"
+      }
+    },
+    "leaf_intervals": false
+  },
+  {
+    "order": 19,
+    "marked_diameter": 7,
+    "stem": "d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1220914,
+    "actions": 1731734,
+    "archive": "order-19.zip",
+    "files": {
+      "d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 24535995,
+        "sha256": "880a9e388086aff0b4f5138b97d00e7c5d8ccdc19445b971ebb36fc0e8961c02"
+      },
+      "d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 367285101,
+        "sha256": "84655faef08c8aedca3446f5c39332eef2a5b25aab798153a0d04cfa3d9826cf"
+      },
+      "d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 123,
+        "sha256": "051226a266d2576cb4d61be17e00344024ee5fb8cab32978c6ecf658e2d56df2"
+      }
+    },
+    "leaf_intervals": false
+  },
+  {
+    "order": 19,
+    "marked_diameter": 10,
+    "stem": "d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1433791,
+    "actions": 344580,
+    "archive": "order-19.zip",
+    "files": {
+      "d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 28733585,
+        "sha256": "2a25d9856bc5029ddd13081930153063e6e750bb1a303f30f80a35c113d36080"
+      },
+      "d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 9611995,
+        "sha256": "639fce5a72649d99680dc7f76754d3fff66bfe89f6126f5a15783c92a12087cd"
+      },
+      "d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 123,
+        "sha256": "ebe263e476433043af835f93603f58866263cc0c56c242bd3512648f569375cc"
+      }
+    },
+    "leaf_intervals": true
+  },
+  {
+    "order": 19,
+    "marked_diameter": 11,
+    "stem": "d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1430214,
+    "actions": 359764,
+    "archive": "order-19.zip",
+    "files": {
+      "d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 28664348,
+        "sha256": "acc13ceee077a01694b0fda2b4279fd1894c0b5858a784295a9fdd4f9c3cf491"
+      },
+      "d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 13974640,
+        "sha256": "2cf52a3c8c12a7483ada336fe15ae4e381b6e18d78c7e67ddfa4be14026dbe3c"
+      },
+      "d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 123,
+        "sha256": "184c1d55fc0e447789c3e943e9e67e02948e2fe13cfd522558316c4959d3a2b6"
+      }
+    },
+    "leaf_intervals": true
+  },
+  {
+    "order": 19,
+    "marked_diameter": 8,
+    "stem": "d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1439967,
+    "actions": 1055981,
+    "archive": "order-19.zip",
+    "files": {
+      "d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 28830512,
+        "sha256": "6b8aa1275eca9592dc5571d88be3afe4b7dbc7214df25b3e8feedbb15c313afa"
+      },
+      "d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 117803981,
+        "sha256": "d465c0d6f0da522ba3c37959cead99adc0414f3d4ce0e6390ad9251da8ab28d4"
+      },
+      "d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 123,
+        "sha256": "cf5ce62bf3a15ade43423cf9d40a29a5e9a40dbcd5fb1e05281e5ea693c27f80"
+      }
+    },
+    "leaf_intervals": false
+  },
+  {
+    "order": 19,
+    "marked_diameter": 9,
+    "stem": "d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1437442,
+    "actions": 543141,
+    "archive": "order-19.zip",
+    "files": {
+      "d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 28804431,
+        "sha256": "14e594cea465de4328ee7a0b060c12ebff2a93776d5405abf4171e8d7d097581"
+      },
+      "d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 18954488,
+        "sha256": "6d051c64dfd326bc25e1fc087f57bd68adaacc217046681b2b20ea8ba7b3b677"
+      },
+      "d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 122,
+        "sha256": "4e6eaa066d4d84a40349d78cb2c023111cb8c62012df51311e11edcfc1a9325e"
+      }
+    },
+    "leaf_intervals": true
+  },
+  {
+    "order": 19,
+    "marked_diameter": 6,
+    "stem": "d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves",
+    "clauses": 1021774,
+    "actions": 1977283,
+    "archive": "order-19.zip",
+    "files": {
+      "d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves.cnf": {
+        "bytes": 20632330,
+        "sha256": "f75c7fa662d21e5419150e25cbc7af6aebe8c08e9d6f213b7565f303f525e17b"
+      },
+      "d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves.lrat": {
+        "bytes": 408624406,
+        "sha256": "adb4605b63e66e6fc8ced6607f51b52f16a74b752f79bd1dab5ffa7121c0f9b7"
+      },
+      "d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves.log": {
+        "bytes": 122,
+        "sha256": "cbc1099a0cbc9641d6be4a208294d59c59df9d100df4448b9a830228a8fcac8b"
+      }
+    },
+    "leaf_intervals": true
+  }
+]

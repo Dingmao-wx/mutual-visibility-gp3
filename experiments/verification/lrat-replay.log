@@ -1,0 +1,3 @@
+PASS eight-marked-distance-four-exact (581997 clauses, 562003 actions)
+PASS eight-marked-distance-three (128608 clauses, 173357 actions)
+PASS d5-n12-s8-m5-minimal (63085 clauses, 23876 actions)

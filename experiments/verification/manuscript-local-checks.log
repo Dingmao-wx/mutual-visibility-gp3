@@ -1,0 +1,40 @@
+PASS NeighborhoodProfiles.lean (Lean 4.19.0)
+'NeighborhoodProfiles.squareWheelWithExtraNoRimNeighbor' does not depend on any axioms
+'NeighborhoodProfiles.degreeThree0' does not depend on any axioms
+'NeighborhoodProfiles.degreeFiveC4' does not depend on any axioms
+'NeighborhoodProfiles.pathsDegreeThree1' does not depend on any axioms
+
+PASS TriangleSurfaceArithmetic.lean (Lean 4.19.0)
+
+PASS TriangleDiskPorts.lean (Lean 4.19.0)
+'TriangleDiskPorts.SixVertices.distance_two_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.SixVertices.chord_ears_have_no_external_neighbor' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.SixVertices.chord_unequal_by_one' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.SixVertices.strip_profiles' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.SixVertices.no_direct_join' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.SixVertices.left_ear_has_no_join_to_shared' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.FiveVertices.strip_profiles' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.FiveVertices.port_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.FiveVertices.port_extension_restrictions' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.FiveVertices.no_ear_shoulder_edge_at_first_layer' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.FiveVertices.no_ear_shoulder_edge_at_higher_layers' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.Diamond.local_profiles' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.Diamond.two_shoulders_excluded' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.Diamond.distinct_ears_seed' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.Diamond.shared_ear_excludes_joint_shoulder' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.Diamond.distinct_ear_profiles' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.Diamond.no_later_joint_ear_type' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.Diamond.double_track_start_distance_ne_two' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.SingleTriangle.possible_seed_patterns' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.SingleTriangle.extension_when_two_seed_vertices_are_close' depends on axioms: [propext,
+ Lean.ofReduceBool]
+'TriangleDiskPorts.SingleTriangle.separated_third_branch' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.SingleTriangle.distant_seed_at_height_two' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.eight_midpoints' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.ordinary_four_midpoints' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.seven_midpoints' depends on axioms: [propext, Lean.ofReduceBool]
+'TriangleDiskPorts.seven_double_edge_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.seven_single_edge_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'TriangleDiskPorts.seven_external_bridge' depends on axioms: [Lean.ofReduceBool]
+'TriangleDiskPorts.lift_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+

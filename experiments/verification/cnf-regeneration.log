@@ -1,0 +1,34 @@
+EXACT eight-marked-distance-four-exact (581997 clauses, local marked-distance formula) 2379b1a1405fbd55dfbe09b9dc4225bd7964717a1f972362456858ebc05898ad
+EXACT eight-marked-distance-three (128608 clauses, local marked-distance formula) 2d4447a0e2ce4eab9b9e6f95b8fdbca7b0b7005d0055a3d379f3e9f69ac01682
+EXACT d5-n12-s8-m5-minimal (63085 clauses, no leaf clauses) 9bbca77a34cf68f00ece57866c8a926106e251576c1910370e770b9599ab7901
+EXACT d6-n13-s8-m5-minimal (117770 clauses, no leaf clauses) 1931f1daedc196cf3b988bf0a3ef0c3b205887baa6bfb2e4f18ef5a55e1944f7
+EXACT d6-n13-s8-m6-minimal (117771 clauses, no leaf clauses) 1765950e854801a087540854f05e821fa81a48d0e9a3b8f2760535be79577f1a
+EXACT d7-n14-s8-m5-minimal (203123 clauses, no leaf clauses) 13bc3e22277587a997857932c94f1ce8f34698272f4464039a5bb094b7c15465
+EXACT d7-n14-s8-m6-minimal (203123 clauses, no leaf clauses) d1840040ad138eac442090c56352c2d5614c4206a1b56373ee433aba91e637c8
+EXACT d7-n14-s8-m7-minimal (203124 clauses, no leaf clauses) 084e1d04a76ee6aa1f38fd320032b7942fad133187722b913ab8c4a4677f2162
+EXACT d8-n15-s8-m5-minimal-lex (330302 clauses, no leaf clauses) a766c37096817862e68d73063de1deee40a9d0682c31921f21532c941a8a11c1
+EXACT d8-n15-s8-m6-minimal-lex (330268 clauses, no leaf clauses) dc8041c5bb26748769660e8f0f783ba00d475af077af23efe819b073d1f624f5
+EXACT d8-n15-s8-m7-minimal (330022 clauses, no leaf clauses) c6f590d638ca613c4496943eb21503b65f16308b9e0c97139c20b66f1b3afbb1
+EXACT d8-n15-s8-m8-minimal (330023 clauses, no leaf clauses) 4f830c0bf2cd20ac5c0e4558acb11ff4a67ee19e73fc606f941918c5c81ddbb0
+EXACT d9-n16-s8-m5-minimal-lex (511959 clauses, no leaf clauses) facfbecbaf5ad732c10e1a0e91015c6ca6a23dbec01ac8bdc7e9fe07201aff93
+EXACT d9-n16-s8-m6-minimal-lex (511919 clauses, no leaf clauses) c7a7e43e277c166de52cb7b757e73d876741ef189fad6469c98136ba7392d481
+EXACT d9-n16-s8-m7-minimal-lex (511879 clauses, no leaf clauses) ae0db58c0ab960e461908906b92853f3c5f0faa4c83fcac8b5d4bfe60f0f0408
+EXACT d9-n16-s8-m8-minimal-lex (511839 clauses, no leaf clauses) 1d6b16474cc00f72a1a1c068d91653b47d5ec459a79eaa7d297bc8ea6b566364
+EXACT d10-n17-s8-m6-minimal-lex-route (778291 clauses, no leaf clauses) 9e5d73c8d993a1c4deb2371ffd487c9750d723a11175e835bfb84a52623f9e54
+EXACT d10-n17-s8-m7-minimal-lex-route (776858 clauses, no leaf clauses) 30ad7107089a10d04afe5826bd41d710e940d3552841ae5c26dcc1397bf57260
+EXACT d10-n17-s8-m8-minimal-lex-route (774747 clauses, no leaf clauses) 6b4151967f05f3ec00b98548f35c5eb8563577c49bd7bb07ce6e289298c14ea5
+EXACT d10-n17-s8-m9-minimal-lex-route (772366 clauses, no leaf clauses) fc34c6a39ceecd61907deb43f06ca39695266b163a1731d969bcd06ea56bab32
+EXACT d8-n17-s8-m5-minimal-lex-route (510929 clauses, no leaf clauses) f8b0919b2fa8e5b5d484aa4078bef1eddda8784777d722cc8423243b9fad1971
+EXACT d10-n18-s8-m10-minimal-lex-route (927868 clauses, no leaf clauses) 82fd65f2141956c2c6d324a435b473a487f94ffec65d21fd06af7522114c528c
+EXACT d10-n18-s8-m7-minimal-lex-route-deg5-local (984298 clauses, no leaf clauses) 18936f39ed9fe1551a01debdf48ffe220f40f63adaba4772cd8796cc7c85266c
+EXACT d10-n18-s8-m8-minimal-lex-route (933718 clauses, no leaf clauses) 155bfb029f85c8be129fde9839fe783643d291a9a4cab5ebb64c5e795ef1f7bb
+EXACT d10-n18-s8-m9-minimal-lex-route (930842 clauses, no leaf clauses) fae9198767ecf3ec4ecece8ae3f25da46e78f63f4d8ae576aa5c0364bf234c3a
+EXACT d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves (849644 clauses, leaf clauses without interval implications) a1e73d244b2d3c5d9ff8dadd9bf2f66401e8f78bb6c33da720130054d44478ad
+EXACT d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves (849753 clauses, leaf clauses without interval implications) ff6898c97f38b6eacadfbdd663ce64e4b048deb8686b62312c9fe620711b5d18
+EXACT d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves (1221618 clauses, leaf clauses without interval implications) 250f4cae6f00e54631fe7c1fed6b9b573f98133cf1b559a654c3b53e450702f7
+EXACT d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves (1220914 clauses, leaf clauses without interval implications) 880a9e388086aff0b4f5138b97d00e7c5d8ccdc19445b971ebb36fc0e8961c02
+EXACT d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves (1433791 clauses, leaf clauses with interval implications) 2a25d9856bc5029ddd13081930153063e6e750bb1a303f30f80a35c113d36080
+EXACT d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves (1430214 clauses, leaf clauses with interval implications) acc13ceee077a01694b0fda2b4279fd1894c0b5858a784295a9fdd4f9c3cf491
+EXACT d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves (1439967 clauses, leaf clauses without interval implications) 6b8aa1275eca9592dc5571d88be3afe4b7dbc7214df25b3e8feedbb15c313afa
+EXACT d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves (1437442 clauses, leaf clauses with interval implications) 14e594cea465de4328ee7a0b060c12ebff2a93776d5405abf4171e8d7d097581
+EXACT d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves (1021774 clauses, leaf clauses with interval implications) f75c7fa662d21e5419150e25cbc7af6aebe8c08e9d6f213b7565f303f525e17b
