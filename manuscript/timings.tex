@@ -1,0 +1,10 @@
+The original generation logs do not record a complete wall-clock
+total. In a fresh benchmark on Windows 11 with an Intel Core Ultra
+9 185H, CaDiCaL 2.1.2 took 2095.4 seconds across all 34
+archived CNFs, including ASCII LRAT generation. The runs were
+sequential and the total sums per-formula wall times, excluding
+input extraction. The new LRAT traces can differ in size from
+the archived certificates. The fresh Lean 4.19.0 replay of the archived
+LRATs took 912.5 seconds across 34 invocations. Input extraction
+and uncompressed hash verification took a further 50.2 seconds.
+Per-instance results are supplied in the verification logs.

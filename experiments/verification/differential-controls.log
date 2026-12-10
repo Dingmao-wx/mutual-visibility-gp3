@@ -1,0 +1,36 @@
+Differential seed 20261208, rows are encoder, D0, SAT, UNSAT
+metric 2 0 18
+metric 3 4 56
+metric 4 6 49
+metric 5 2 13
+metric 6 0 3
+metric 7 0 1
+walk 2 0 18
+walk 3 4 56
+walk 4 6 49
+walk 5 2 13
+walk 6 0 3
+walk 7 0 1
+PASS distinguished path; walk; D0=4; marked_leaves=0; SAT
+PASS distinguished path; metric; D0=4; marked_leaves=0; SAT
+PASS X lexicographic relabeling; walk; D0=4; marked_leaves=0; SAT
+PASS X lexicographic relabeling; metric; D0=4; marked_leaves=0; SAT
+PASS single-vertex minimality; walk; D0=4; marked_leaves=0; SAT
+PASS single-vertex minimality; metric; D0=4; marked_leaves=0; SAT
+PASS single-vertex redundant tail; walk; D0=4; marked_leaves=2; UNSAT
+PASS single-vertex redundant tail; metric; D0=4; marked_leaves=2; UNSAT
+PASS R bypasses present; walk; D0=4; marked_leaves=0; SAT
+PASS R bypasses present; metric; D0=4; marked_leaves=0; SAT
+PASS R bridge; walk; D0=4; marked_leaves=3; UNSAT
+PASS R bridge; metric; D0=4; marked_leaves=3; UNSAT
+PASS G degree cap and local GP; walk; D0=4; marked_leaves=0; SAT
+PASS G degree cap and local GP; metric; D0=4; marked_leaves=0; SAT
+PASS G degree cap violated; walk; D0=3; marked_leaves=0; UNSAT
+PASS G degree cap violated; metric; D0=3; marked_leaves=0; UNSAT
+PASS L leaf supports; walk; D0=3; marked_leaves=3; SAT
+PASS L leaf supports; metric; D0=3; marked_leaves=3; SAT
+PASS L support of degree two; walk; D0=4; marked_leaves=3; UNSAT
+PASS L support of degree two; metric; D0=4; marked_leaves=3; UNSAT
+PASS I active three-leaf interval guards; walk; D0=4; marked_leaves=3; SAT
+PASS I active three-leaf interval guards; metric; D0=4; marked_leaves=3; SAT
+PASS 304 differential pins and 22 clause-family controls

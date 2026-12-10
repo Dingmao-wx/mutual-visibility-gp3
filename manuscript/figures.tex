@@ -1,0 +1,283 @@
+\tikzset{
+  vertex/.style={circle,draw,thick,fill=white,inner sep=1.6pt,minimum size=4mm},
+  marked/.style={vertex,fill=blue!18},
+  entry/.style={vertex,fill=orange!25},
+  route/.style={very thick,blue!65!black},
+  candidate/.style={densely dashed,gray!80!black},
+  proof box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,
+    text width=31mm,inner sep=2pt,font=\small},
+  flow/.style={-{Stealth[length=2mm]},semithick}
+}
+
+\newcommand{\sharpfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=.75cm]
+\foreach \i in {0,1,2} {
+  \coordinate (a\i) at (0,-\i);
+  \coordinate (b\i) at (4,-\i);
+}
+\coordinate (u) at (2,1);
+\coordinate (v) at (2,-3);
+\foreach \i in {0,1,2} {
+  \foreach \j in {0,1,2} {
+    \ifnum\numexpr\i+\j\relax=0\else \draw[gray!70] (a\i)--(b\j); \fi
+  }
+  \draw[gray!70] (u)--(a\i) (u)--(b\i) (v)--(a\i) (v)--(b\i);
+}
+\draw[route] (a0)--(u)--(b0);
+\foreach \i in {0,1,2} {
+  \node[marked] at (a\i) {};
+  \node[marked] at (b\i) {};
+}
+\node[vertex,label=above:{$u$}] at (u) {};
+\node[marked,label=below:{$v$}] at (v) {};
+\node[left] at (a0) {$a$};
+\node[right] at (b0) {$b$};
+\end{tikzpicture}
+\caption{A sharp example. The seven shaded vertices are marked. The
+edge \(ab\) is missing and the highlighted shortest path joins them
+through the sole unmarked vertex \(u\). The two triples at left and
+right and the pair \(\{u,v\}\) are the parts of \(K_{2,3,3}\).}
+\label{fig:sharp}
+\end{figure}}
+
+\newcommand{\prooffigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[proof box] (min) at (0,0) {Minimum witness\\Lemma~\ref{lem:block-reduction}};
+\node[proof box] (free) at (-4.3,-1.5)
+  {Triangle-free exclusion\\Prop.~\ref{prop:trianglefree}};
+\node[proof box] (fin) at (0,-1.5)
+  {\(m\ge5,\ n\ge20\)\\Prop.~\ref{prop:finite-bounds}};
+\node[proof box] (deg) at (4.3,-1.5)
+  {\(\Delta\le4\)\\Prop.~\ref{prop:max-degree}};
+\node[proof box] (disk) at (0,-2.9)
+  {Triangle components\\are path squares\\Prop.~\ref{prop:disks}};
+\node[proof box] (long) at (-4.3,-4.4)
+  {Orders \(\ge7\) excluded\\Prop.~\ref{prop:long}};
+\node[proof box] (short) at (4.3,-4.4)
+  {Orders \(4,5,6\) excluded\\Prop.~\ref{prop:short}};
+\node[proof box] (iso) at (0,-5.9)
+  {Subcubic, isolated triangle\\Prop.~\ref{prop:isolated}};
+\draw[flow] (min.west)-|(free.north);
+\draw[flow] (min)--node[right,font=\scriptsize]{leaf conditions}(fin);
+\draw[flow] (fin)--(deg);
+\draw[flow] (deg.south)|-(disk.east);
+\draw[flow] (free.south)|-(disk.west);
+\coordinate (fork) at (0,-3.7);
+\draw[semithick] (disk.south)--(fork);
+\draw[flow] (fork)-|(long.north);
+\draw[flow] (fork)-|(short.north);
+\draw[flow] (long.south)|-(iso.west);
+\draw[flow] (short.south)|-(iso.east);
+\end{tikzpicture}
+\caption{Dependencies of the main proof. Both exclusions on component
+orders are needed before the final subcubic case. The order bound remains in
+force in the component arguments, as specified in
+Table~\ref{tab:hypotheses}.}
+\label{fig:proof}
+\end{figure}}
+
+\newcommand{\columnsfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.64cm]
+\coordinate (a) at (0,0);\coordinate (b) at (2,0);
+\coordinate (c) at (2,-1.2);\coordinate (d) at (0,-1.2);
+\draw (a)--(b)--(c)--(d)--cycle;
+\draw[route] (a)--(0,2) (b)--(2,2);
+\draw[candidate] (0,1)--(2,1);
+\foreach \v/\pos/\lab in {a/left/A,b/right/B,c/right/C,d/left/D}
+  {\node[vertex,label=\pos:$\lab$] at (\v) {};}
+\foreach \x in {0,2}\foreach \y in {1,2}\node[vertex] at (\x,\y) {};
+\node[align=center] at (1,-2.1) {Ordinary columns\\on adjacent roots};
+\begin{scope}[xshift=5cm]
+\coordinate (a) at (0,0);\coordinate (b) at (1,0);
+\coordinate (c) at (2,0);\coordinate (d) at (1,-1);
+\draw (a)--(b)--(c)--(d)--cycle;
+\draw[route] (a)--(1,1)--(1,2) (c)--(1,1);
+\foreach \v/\pos/\lab in {a/left/A,b/below/B,c/right/C,d/below/D}
+  {\node[vertex,label=\pos:$\lab$] at (\v) {};}
+\node[entry] at (1,1) {};
+\node[vertex] at (1,2) {};
+\node[align=center] at (1,-2.1) {The opposite double type\\at \(A,C\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Distance columns at a four-cycle. Left, an edge between two
+different columns can only join equal heights, as represented by the
+dashed segment. Right, the height-one vertex of the \(AC\) double type
+uses the third edges of both \(A\) and \(C\).}
+\label{fig:columns}
+\end{figure}}
+
+\newcommand{\cyclelayersfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.60cm]
+\foreach \i/\x/\y in {0/0/0,1/2/0,2/3/.1,3/3.4/-1,
+                     4/2.8/-2.2,5/1.4/-2.5,6/.1/-2.2,7/-.5/-1} {
+  \coordinate (x\i) at (\x,\y);
+}
+\draw (x0)--(x1)--(x2)--(x3)--(x4)--(x5)--(x6)--(x7)--cycle;
+\draw[route] (x0)--(0,1)--(0,2) (x1)--(2,1)--(2,2);
+\draw[route] (0,2)--(2,2);
+\foreach \i in {1,2,4,5,7} \node[vertex] at (x\i) {};
+\node[vertex,label=below:{$0$}] at (x0) {};
+\node[above left] at (x1) {$1$};
+\node[entry,label=right:{$k-1$}] at (x3) {};
+\node[entry,label=left:{$k+2$}] at (x6) {};
+\foreach \x in {0,2} {
+  \node[entry] at (\x,1) {};
+  \node[vertex] at (\x,2) {};
+}
+\node[left] at (0,2) {\(h\)};
+\node[left] at (0,1) {\(h-1\)};
+\begin{scope}[shift={(6,0)}]
+\draw[route] (0,-2)--(0,2) (2,-2)--(2,2);
+\foreach \y in {-1,0,1} \draw (0,\y)--(2,\y);
+\foreach \x in {0,2} {
+  \foreach \y in {-1,0,1} \node[vertex] at (\x,\y) {};
+  \node[entry] at (\x,-2) {};
+  \node[entry] at (\x,2) {};
+}
+\node[right] at (2,2) {Higher layer};
+\node[right] at (2,-2) {Lower layer};
+\end{scope}
+\end{tikzpicture}
+\caption{The four-vertex obstructions in the longer-cycle arguments.
+Left, the first cross-edge of two adjacent columns on an even cycle
+forces the highlighted predecessors at height \(h-1\) and the two cycle
+vertices shown to form a strict four-set. Right, the highlighted
+endpoint pairs of a rung segment are nonadjacent, giving a strict
+four-set by Lemma~\ref{lem:ladder-run}.}
+\label{fig:cycle-layers}
+\end{figure}}
+
+\newcommand{\anchorfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=.63cm]
+\foreach \x/\i in {-3/a,0/b,3/c} {
+  \coordinate (\i) at (\x,0);
+  \draw[route] (\x,0)--(\x,3);
+  \foreach \h in {1,2,3} \node[vertex] at (\x,\h) {};
+  \node[above] at (\x,3.35) {$\{\i\}$};
+}
+\draw (a)--(b)--(c) (a) to[bend right=25] (c);
+\foreach \i in {a,b,c} \node[marked,label=below:$\i$] at (\i) {};
+\foreach \x/\l/\r in {-1.5/a/b,1.5/b/c} {
+  \draw[candidate] (\x,2)--($(\l)+(0,1)$) (\x,2)--($(\r)+(0,1)$);
+  \draw[route] (\x,2)--(\x,3);
+  \node[entry] at (\x,2) {};
+  \node[vertex] at (\x,3) {};
+  \node[above] at (\x,3.35) {$\{\l,\r\}$};
+}
+\begin{scope}[xshift=8.5cm]
+\draw[route] (-.6,1)--(0,2)--(0,3) (.6,1)--(0,2);
+\node[vertex,label=below:{$\{a\}$}] at (-.6,1) {};
+\node[vertex,label=below:{$\{c\}$}] at (.6,1) {};
+\node[entry] at (0,2) {};
+\node[vertex] at (0,3) {};
+\node[above] at (0,3.35) {$\{a,c\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The six types at a triangle anchor. Type paths are shown
+schematically. A double path whose first vertex has height two receives
+one predecessor from each indicated singleton. The figure does not
+assert simultaneous realizability of the depicted lengths.}
+\label{fig:anchor}
+\end{figure}}
+
+\newcommand{\wheelfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.77cm]
+\coordinate (v) at (0,0);
+\foreach \i/\x/\y in {0/-1/1,1/1/1,2/1/-1,3/-1/-1} {
+  \coordinate (a\i) at (\x,\y);
+  \draw (v)--(a\i);
+}
+\draw (a0)--(a1)--(a2)--(a3)--cycle;
+\draw[route] (a0)--(-1,2)--(-1,3) (a1)--(1,2)--(1,3)
+             (a2)--(1,-2) (a3)--(-1,-2);
+\draw[candidate] (-1,2)--(1,2) (-1,3)--(1,3);
+\foreach \i/\pos in {0/left,1/right,2/right,3/left}
+  \node[vertex,label=\pos:{$a_\i$}] at (a\i) {};
+\node[marked,label=right:{$v$}] at (v) {};
+\foreach \x in {-1,1} {
+  \node[entry] at (\x,2) {};
+  \node[vertex] at (\x,3) {};
+  \node[entry] at (\x,-2) {};
+}
+\node[right,align=left] at (2.2,2.5) {Equal-height contacts\\on one rim pair};
+\end{tikzpicture}
+\caption{A square wheel with singleton entries. An entry has height two
+from \(v\). Dashed segments illustrate the permitted contact pattern
+between exterior paths rooted at \(a_0,a_1\).}
+\label{fig:wheel}
+\end{figure}}
+
+\newcommand{\stripfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.79cm,y=.55cm]
+\foreach \i in {0,...,7} {
+  \pgfmathtruncatemacro{\y}{mod(\i,2)}
+  \coordinate (p\i) at (\i,\y);
+}
+\foreach \i in {0,...,6} {
+  \pgfmathtruncatemacro{\j}{\i+1}\draw (p\i)--(p\j);
+}
+\foreach \i in {0,...,5} {
+  \pgfmathtruncatemacro{\j}{\i+2}\draw (p\i)--(p\j);
+}
+\foreach \i/\pos in {0/below,1/above,2/below,3/above,4/below,5/above,6/below,7/above}
+  \node[vertex,label=\pos:$\i$] at (p\i) {};
+\draw[candidate] (p0)--(-.65,.1) (p1)--(.25,1.6)
+                 (p6)--(6.75,-.6) (p7)--(7.65,.9);
+\end{tikzpicture}
+\caption{A path-square strip on eight vertices. The dashed segments
+indicate possible exits at the two ears \(0,7\) and the two shoulders
+\(1,6\). The interior vertices already have degree four.}
+\label{fig:strip}
+\end{figure}}
+
+\newcommand{\coresfigure}{%
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.8cm,y=.68cm]
+\foreach \x/\i in {0/0,1/1,2/2,3/3,4/4} {
+  \pgfmathtruncatemacro{\y}{mod(\i,2)}
+  \coordinate (s\i) at (\x,\y);
+}
+\draw (s0)--(s1)--(s2)--(s3)--(s4)
+      (s0)--(s2)--(s4) (s1)--(s3);
+\foreach \i in {0,...,4} \node[vertex] at (s\i) {};
+\node at (2,-1.35) {\(P_5^2\)};
+\begin{scope}[shift={(6,.5)}]
+\draw (-.65,-.66) rectangle (.65,.66);
+\foreach \x in {-.65,.65}\foreach \y in {-.66,.66} {
+  \draw (0,0)--(\x,\y);
+  \node[vertex] at (\x,\y) {};
+}
+\node[marked] at (0,0) {};
+\node at (0,-1.85) {Square wheel};
+\end{scope}
+\begin{scope}[shift={(9.4,.5)}]
+\draw (-.88,0)--(.88,0);
+\foreach \y in {-.8,.25,.8} {
+  \draw (-.88,0)--(0,\y)--(.88,0);
+  \node[vertex] at (0,\y) {};
+}
+\node[marked] at (-.88,0) {};
+\node[marked] at (.88,0) {};
+\node at (0,-1.85) {Three-page book};
+\end{scope}
+\end{tikzpicture}
+\caption{The three graphs on five vertices obtained from the possible
+triangle-component cores. In the book all three triangles share the
+edge between the shaded vertices.}
+\label{fig:cores}
+\end{figure}}

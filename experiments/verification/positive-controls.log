@@ -1,0 +1,12 @@
+K233-minus-edge: fixed walk D<=2, SAT, 2288 clauses before pins
+K233-minus-edge: fixed metric D<=2, SAT, 3387 clauses before pins
+K233-minus-edge: local m<=3, SAT, 72836 clauses before pins
+K233-minus-edge: local m=2, SAT, 9665 clauses before pins
+K233: fixed walk D<=2, SAT, 2288 clauses before pins
+K233: fixed metric D<=2, SAT, 3387 clauses before pins
+K233: local m<=3, SAT, 72836 clauses before pins
+K233: local m=2, SAT, 9665 clauses before pins
+near-complete: fixed walk D<=2, UNSAT, 2288 clauses before pins
+near-complete: fixed metric D<=2, UNSAT, 3387 clauses before pins
+near-complete: local m<=3, UNSAT, 72836 clauses before pins
+near-complete: local m=2, UNSAT, 9665 clauses before pins

@@ -1,0 +1,157 @@
+\section{The remaining isolated triangle}\label{sec:single}
+
+The six possible seed patterns control which pairs of exterior
+paths can meet. Their restrictions give a path cover or isolate
+one path behind a single attachment. The finite declarations
+named in this section are in the \ttid{SingleTriangle} namespace.
+
+\begin{proposition}\label{prop:isolated}
+A subcubic witness contains no isolated triangle component.
+\end{proposition}
+
+Let \(A=\{a_0,a_1,a_2\}\) be an isolated triangle in a
+subcubic witness. The degree-two anchor exclusion applies,
+so each \(a_i\) has an exterior neighbor \(p_i\).
+They are distinct and each can meet only its own corner,
+since a triangle sharing an edge would join the component.
+Write \(S_i\) for the singleton path including \(a_i\)
+at height zero, and \(D_{ij}\) for the double path.
+Each nonempty double path starts above height one and
+has a predecessor in each of \(S_i,S_j\). The points
+\(p_i\) are the first positive points of the singleton paths.
+
+\subsection{The six seeds and their extension tests}
+
+The seed consists of the three vertices of \(A\) and
+the three vertices \(p_i\). Distances within \(A\) are
+one, \(d(a_i,p_i)=1\), \(d(a_i,p_j)=2\) for \(i\ne j\),
+and \(1\le d(p_i,p_j)\le3\) for \(i\ne j\).
+The upper bounds follow from the routes through the
+corners, and external adjacency to other corners is
+excluded. The enumeration \ttid{possible_seed_patterns}
+keeps the products of the three unknown distances
+satisfying all triangle inequalities and the four-point
+condition. Its sorted triples are
+\[
+ (1,1,1),\ (1,1,2),\ (1,2,3),\ (1,3,3),\ (2,3,3),\
+ (3,3,3).
+\]
+Permute the indices of the triangle so that the
+distances occur in that order on pairs \(01,02,12\).
+For an exterior point of height \(h\ge2\), the
+three distances to the \(a_i\) have offsets zero
+on its closest corners and one elsewhere.
+For each \(p_i\) enumerate the three candidates
+given by its adjacency to \(a_i\), requiring
+\(d(x,p_i)=h-1\) when \(x\in S_i\).
+This last equality uses the unique preceding
+segment of \(S_i\). The code filters the choices
+by triangle inequalities with the seed and
+the absence of strict four-sets adjoining one
+point to the seed. The higher-height cases are
+covered by the common lowering in
+Section~\ref{sec:profile-rule}, since the
+seed diameter is three.
+To test an edge between two extensions, require
+the difference of distances to each seed to
+be at most one and reject the forbidden
+four-sets using two equidistant seeds as in
+Section~\ref{sec:profile-rule}. An edge from
+a height-one seed to a higher vertex is
+tested at height two.
+
+\subsection{Seeds with some close pair}
+
+For \((1,1,1)\) the six seed vertices
+form a triangular prism and all their degrees
+are three. Connectedness gives no other vertices.
+
+For \((1,1,2)\) and \((1,2,3)\), the test
+\ttid{extension_when_two_seed_vertices_are_close}
+excludes an extension in \(S_0\) and every point
+of \(D_{12}\). In the first case \(p_0\) is already
+adjacent to \(a_0,p_1,p_2\), so it has no edge to a
+first point of \(D_{01}\) or \(D_{02}\). The
+three singleton paths cover the graph.
+In the second case \(p_0,p_2\) are at distance two.
+A midpoint cannot be in the anchor or the height-one
+seed, so it is at height two and has exactly
+\(a_0,a_2\) as its closest corners. This puts it at
+the start of \(D_{02}\) and uses the last free edge
+of \(p_0\). Thus \(D_{01}\) is empty. The double
+path can be appended to \(S_0\) as a unique
+geodesic, since a geodesic from \(a_0\) has to start
+through \(p_0\) and immediately enter \(D_{02}\),
+then ascend in that class. Again there are three
+paths of capacity two.
+
+For \((1,3,3)\) and \((2,3,3)\), the check
+\ttid{separated_third_branch}
+excludes edges between
+\(\{S_0,S_1,D_{01}\}\) and
+\(\{S_2,D_{02},D_{12}\}\) outside the triangle.
+This includes edges at height one, from height
+one to two, and between two higher vertices:
+the height-one distances are given by the seed,
+and the last two cases are the two loops of that
+check. The first vertices of \(D_{02}\) and
+\(D_{12}\) would each need a predecessor across
+this separation, so neither type exists.
+The remaining path \(S_2\) is attached through its
+own root only. It contributes at most one mark
+when another path has a mark. The other three
+paths contribute at most six, which rules out
+eight in every case.
+
+\subsection{The equilateral seed}
+
+Suppose the three \(p_i\) are pairwise at
+distance three. At height \(h\ge1\), a vertex
+\(x\in S_i\) has \(d(x,p_i)=h-1\), and all
+three distances lie in \([h-1,h+2]\).
+We claim one of the other two distances is
+\(h+2\). At height one this follows from
+the seed. At height two it is exactly
+\ttid{distant_seed_at_height_two},
+applied to each singleton extension. At \(h\ge3\),
+the strict triangle on the three seeds cannot remain
+strict in all its triples with \(x\). Every distance
+from \(x\) to a seed is at least two, so \(x\) cannot
+be between two seeds. Some two of the distances
+must differ by exactly three, proving the claim.
+
+Put an edge \(ij\) in an auxiliary graph of the
+three indices when \(S_i,S_j\) have an exterior
+edge or \(D_{ij}\) exists. This implies that some
+vertex of \(S_i\) at height \(h\) has distance at
+most \(h+1\) to \(p_j\), and vice versa.
+A singleton cross-edge is at equal heights and
+a descent from its opposite endpoint gives the bound.
+For a double type use its two singleton
+predecessors at the first double point and
+the route through that point to the other path.
+Once true on a singleton path at some height,
+this bound holds at all higher vertices of that
+path, since one edge increases distance by at
+most one. An index cannot have two neighbors in
+the auxiliary graph: at the higher of the two
+witnessing heights this would contradict the
+distance \(h+2\) just proved. Thus it is a matching.
+
+If the auxiliary graph has no edges, the three
+singleton paths suffice. Otherwise only one
+double type \(D_{ij}\) can occur. The singleton
+path at the third index \(k\) cannot meet it.
+A cross-edge would be at equal height \(h\) because
+neither closest set contains the other. At that
+height the double vertex has distance \(h-1\)
+to \(p_i\) and \(p_j\), since every geodesic
+to either closest corner uses its respective
+unique exterior neighbor. Thus the singleton
+vertex would have distance at most \(h\) to
+both, contradicting the bound \(h+2\).
+The path \(S_k\) therefore attaches only through
+\(a_k\). If all marks lie there, its capacity is
+two. Otherwise it contributes at most one,
+and \(S_i,S_j,D_{ij}\) contribute at most six.
+This is the final contradiction.

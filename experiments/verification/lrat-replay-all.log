@@ -1,0 +1,68 @@
+PASS eight-marked-distance-four-exact (581997 clauses, 562003 actions)
+TIME eight-marked-distance-four-exact verify_extract=0.364s lean=16.995s
+PASS eight-marked-distance-three (128608 clauses, 173357 actions)
+TIME eight-marked-distance-three verify_extract=0.084s lean=3.870s
+PASS d5-n12-s8-m5-minimal (63085 clauses, 23876 actions)
+TIME d5-n12-s8-m5-minimal verify_extract=0.053s lean=1.968s
+PASS d6-n13-s8-m5-minimal (117770 clauses, 265618 actions)
+TIME d6-n13-s8-m5-minimal verify_extract=0.380s lean=5.959s
+PASS d6-n13-s8-m6-minimal (117771 clauses, 136670 actions)
+TIME d6-n13-s8-m6-minimal verify_extract=0.178s lean=3.407s
+PASS d7-n14-s8-m5-minimal (203123 clauses, 699660 actions)
+TIME d7-n14-s8-m5-minimal verify_extract=2.399s lean=31.991s
+PASS d7-n14-s8-m6-minimal (203123 clauses, 370899 actions)
+TIME d7-n14-s8-m6-minimal verify_extract=0.945s lean=12.553s
+PASS d7-n14-s8-m7-minimal (203124 clauses, 203910 actions)
+TIME d7-n14-s8-m7-minimal verify_extract=0.320s lean=6.424s
+PASS d8-n15-s8-m5-minimal-lex (330302 clauses, 522861 actions)
+TIME d8-n15-s8-m5-minimal-lex verify_extract=1.605s lean=19.879s
+PASS d8-n15-s8-m6-minimal-lex (330268 clauses, 394897 actions)
+TIME d8-n15-s8-m6-minimal-lex verify_extract=0.873s lean=12.861s
+PASS d8-n15-s8-m7-minimal (330022 clauses, 630320 actions)
+TIME d8-n15-s8-m7-minimal verify_extract=1.776s lean=27.019s
+PASS d8-n15-s8-m8-minimal (330023 clauses, 431304 actions)
+TIME d8-n15-s8-m8-minimal verify_extract=0.698s lean=11.123s
+PASS d9-n16-s8-m5-minimal-lex (511959 clauses, 803709 actions)
+TIME d9-n16-s8-m5-minimal-lex verify_extract=3.567s lean=44.853s
+PASS d9-n16-s8-m6-minimal-lex (511919 clauses, 696495 actions)
+TIME d9-n16-s8-m6-minimal-lex verify_extract=2.892s lean=36.205s
+PASS d9-n16-s8-m7-minimal-lex (511879 clauses, 526055 actions)
+TIME d9-n16-s8-m7-minimal-lex verify_extract=0.944s lean=15.727s
+PASS d9-n16-s8-m8-minimal-lex (511839 clauses, 410876 actions)
+TIME d9-n16-s8-m8-minimal-lex verify_extract=0.443s lean=10.210s
+PASS d10-n17-s8-m6-minimal-lex-route (778291 clauses, 1116892 actions)
+TIME d10-n17-s8-m6-minimal-lex-route verify_extract=5.057s lean=57.854s
+PASS d10-n17-s8-m7-minimal-lex-route (776858 clauses, 781346 actions)
+TIME d10-n17-s8-m7-minimal-lex-route verify_extract=2.306s lean=30.514s
+PASS d10-n17-s8-m8-minimal-lex-route (774747 clauses, 705762 actions)
+TIME d10-n17-s8-m8-minimal-lex-route verify_extract=1.101s lean=18.373s
+PASS d10-n17-s8-m9-minimal-lex-route (772366 clauses, 519315 actions)
+TIME d10-n17-s8-m9-minimal-lex-route verify_extract=0.402s lean=10.305s
+PASS d8-n17-s8-m5-minimal-lex-route (510929 clauses, 1432530 actions)
+TIME d8-n17-s8-m5-minimal-lex-route verify_extract=4.186s lean=49.813s
+PASS d10-n18-s8-m10-minimal-lex-route (927868 clauses, 625262 actions)
+TIME d10-n18-s8-m10-minimal-lex-route verify_extract=0.332s lean=11.001s
+PASS d10-n18-s8-m7-minimal-lex-route-deg5-local (984298 clauses, 1276555 actions)
+TIME d10-n18-s8-m7-minimal-lex-route-deg5-local verify_extract=3.474s lean=80.156s
+PASS d10-n18-s8-m8-minimal-lex-route (933718 clauses, 978947 actions)
+TIME d10-n18-s8-m8-minimal-lex-route verify_extract=1.940s lean=42.357s
+PASS d10-n18-s8-m9-minimal-lex-route (930842 clauses, 771659 actions)
+TIME d10-n18-s8-m9-minimal-lex-route verify_extract=0.801s lean=22.387s
+PASS d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves (849644 clauses, 1209796 actions)
+TIME d9-n18-s8-m5-minimal-lex-route-deg5-local-metric-leaves verify_extract=1.040s lean=23.634s
+PASS d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves (849753 clauses, 1493843 actions)
+TIME d9-n18-s8-m6-minimal-lex-route-deg5-local-metric-leaves verify_extract=1.950s lean=42.502s
+PASS d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves (1221618 clauses, 1604272 actions)
+TIME d10-n19-s8-m5-minimal-lex-route-deg5-local-metric-leaves verify_extract=1.359s lean=34.377s
+PASS d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves (1220914 clauses, 1731734 actions)
+TIME d10-n19-s8-m7-minimal-lex-route-deg5-local-metric-leaves verify_extract=3.060s lean=64.865s
+PASS d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves (1433791 clauses, 344580 actions)
+TIME d11-n19-s8-m10-minimal-lex-route-deg5-local-metric-leaves verify_extract=0.229s lean=21.175s
+PASS d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves (1430214 clauses, 359764 actions)
+TIME d11-n19-s8-m11-minimal-lex-route-deg5-local-metric-leaves verify_extract=0.302s lean=20.366s
+PASS d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves (1439967 clauses, 1055981 actions)
+TIME d11-n19-s8-m8-minimal-lex-route-deg5-local-metric-leaves verify_extract=1.217s lean=31.156s
+PASS d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves (1437442 clauses, 543141 actions)
+TIME d11-n19-s8-m9-minimal-lex-route-deg5-local-metric-leaves verify_extract=0.255s lean=22.961s
+PASS d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves (1021774 clauses, 1977283 actions)
+TIME d9-n19-s8-m6-minimal-lex-route-deg5-local-metric-leaves verify_extract=3.706s lean=67.686s

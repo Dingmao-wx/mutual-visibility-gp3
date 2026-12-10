@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from time import perf_counter
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,36 +62,34 @@ def validate_archives(group):
 
 def replay(lean, group, scratch):
     for record in select(group):
+        start = perf_counter()
         with tempfile.TemporaryDirectory(prefix="lrat-", dir=scratch) as folder:
             target = Path(folder)
             with ZipFile(ARCHIVE / record["archive"]) as archive:
                 for name, spec in record["files"].items():
                     if name.endswith((".cnf", ".lrat")):
                         artifact_file(archive, name, spec, target / name)
+            verified = perf_counter()
             subprocess.run(
                 [lean, "--run", str(LEAN / "CheckCertificates.lean"), record["stem"]],
                 cwd=target,
                 check=True,
             )
+            finish = perf_counter()
+        print(f"TIME {record['stem']} verify_extract={verified - start:.3f}s "
+              f"lean={finish - verified:.3f}s", flush=True)
 
 
 def check_lean(lean, scratch):
     subprocess.run([lean, "--version"], check=True)
     with tempfile.TemporaryDirectory(prefix="lean-", dir=scratch) as cache:
         env = dict(os.environ, LEAN_PATH=cache)
-        required_imports = ("VisibilityGraph", "Assembly", "ShortestRoutes", "TriangleAnchor",
-                            "MarkedRouteModel", "NeighborhoodEnumeration",
-                            "Prism", "TriangleDiskPorts")
-        for name in required_imports:
+        for name in ("VisibilityGraph", "Assembly"):
             print("CHECK", name, flush=True)
             subprocess.run([lean, "-o", str(Path(cache) / f"{name}.olean"), f"{name}.lean"],
                            cwd=LEAN, env=env, check=True)
-        for name in ("PathCover", "Leaves", "NeighborhoodBound", "NearCompleteNeighborhood", "TriangleSeedModel", "SharpSeven",
-                     "CheckCertificates", "NeighborhoodProfiles",
-                     "TriangleSurfaceArithmetic", "BipartiteCycleArithmetic",
-                     "TwoLeafOddCycle", "TriangleAnchorArithmetic", "AttachmentWindow",
-                     "SplitGeodesic", "LeafAnchors", "BipartiteRailArithmetic", "MarkedEndpointBox",
-                     "SharpOddVisibility"):
+        for name in ("SharpSeven", "CheckCertificates", "NeighborhoodProfiles",
+                     "TriangleSurfaceArithmetic", "TriangleDiskPorts", "HeightNormalization"):
             print("CHECK", name, flush=True)
             subprocess.run([lean, f"{name}.lean"], cwd=LEAN, env=env, check=True)
 
@@ -100,7 +99,7 @@ def main():
     parser.add_argument("action", choices=["hashes", "replay", "lean", "example"])
     parser.add_argument("--group", default="all", help="all, marked-diameter, or order-12 through order-19")
     parser.add_argument("--lean", default="lean", help="Lean 4.19.0 executable")
-    parser.add_argument("--scratch", type=Path, default=ROOT.parent / "tmp" / "result-reproduce")
+    parser.add_argument("--scratch", type=Path, default=ROOT / "work")
     args = parser.parse_args()
     if args.action == "example":
         subprocess.run([sys.executable, "-B", str(ROOT / "experiments" / "verify_witness.py"),

@@ -1,0 +1,343 @@
+\section{Neighborhoods of a minimum witness}\label{sec:neighborhood}
+
+We first use distance rows in closed neighborhoods to bound the
+orders of the nonpentagonal cases. We then exclude the pentagonal
+exception by covering its exterior types with unique geodesics.
+
+\begin{proposition}\label{prop:max-degree}
+In a minimum witness, \(\Delta(G)\le4\), and each edge belongs to
+at most two triangles.
+\end{proposition}
+
+In this section use the already established order bound \(n\ge20\),
+the degree bound \(\Delta(G)\le5\), and the minimum-witness
+leaf condition from Section~\ref{sec:finite}. We use the following
+distance test repeatedly. Let \(H\) be a fixed closed neighborhood
+with root \(v\), and let \(p_x(a)=d(x,a)-h\), where
+\(h=d(x,v)\). At the root the offset is zero, each other offset
+belongs to \(\{-1,0,1\}\), and some neighbor has offset \(-1\).
+The distances within \(H\) are one or two. For each pair
+\(a,b\in H\), \(|p_x(a)-p_x(b)|\le d(a,b)\). On a
+noncollinear triple in \(H\) some such difference must attain
+\(d(a,b)\), or \(x\) must be the middle point of a tight
+triangle on the pair. The latter is impossible at all
+\(h\ge3\), since both distances to \(x\) are at least two.
+At height two it is possible exactly for two offsets
+\(-1\) on a pair at distance two. For a vertex of height two
+with only one neighbor in \(H\), the latter case is also
+impossible. Thus \(3^{\deg(v)}\) candidate offset rows,
+with the one explicit height-two exception, cover all heights.
+These are the tests \ttid{possibleProfile} and
+\ttid{possibleSecondLayer} in \ttid{NeighborhoodProfiles.lean}.
+
+\subsection{Five-neighbor classification}
+
+A five-vertex neighborhood is triangle-free and every four of
+its vertices induce incident edges. If it has no independent
+triple, each vertex has degree two there. Degree at least
+three gives an independent triple of neighbors. Degree at most
+one leaves three nonneighbors which must form a triangle to
+avoid an independent triple with the vertex. Thus it is a
+pentagon. If it has an independent triple, both other vertices
+meet at least two vertices of that triple. They share a
+neighbor there and hence are nonadjacent. If they lack edges
+to two different vertices of the triple, these four endpoints
+induce \(2K_2\). The possibilities are \(K_{2,3}\),
+\(K_{2,3}\) with one edge deleted, and a four-cycle with
+an isolated vertex.
+
+For the five-neighbor cases other than the pentagon, and
+for the four-neighbor claw used below, compute the
+height-two capacity as follows. Use the far-row test
+also on height-two points with only one first-layer neighbor.
+Let \(A\) be the sum of the free edge capacities of anchors
+allowed as the sole neighbor and \(B\) the sum for the
+remaining anchors. There are at most \(A+\lfloor B/2\rfloor\)
+points at height two: a point with no neighbor of the first
+kind needs two incident edges of the second kind. The
+capacity of a first-layer anchor is five minus its current
+degree in the closed neighborhood.
+
+For the claw, \(K_{2,3}\), and \(K_{2,3}\) minus an edge,
+the allowed far rows have another common zero coordinate
+in addition to the root. It is the claw center, either
+vertex of the two-vertex part of the complete bipartite
+neighborhood, or the vertex of the two-vertex part still
+having degree three in the deleted-edge case. These
+are the statements \ttid{clawCommonZero},
+\ttid{completeCommonZero} and \ttid{missingCommonZero}.
+For two far vertices at heights \(h,k\) the equal-distance
+observation with these two anchors gives distance
+\(|h-k|\) or \(h+k\). A far vertex cannot have two
+neighbors in either adjacent far layer, since those two
+would be at distance at most two and also at distance
+twice their common height. Thus the far graph is a union
+of monotone paths starting at height three. Different
+paths have distance \(h+k\) between their vertices:
+equality to the height difference would produce a path
+staying in the far layers. At most three paths exist,
+since one point from each of four paths gives a forbidden
+four-set. Each path has length at most two vertices:
+otherwise its terminal leaf has a degree-two support.
+If two paths have two vertices, each has a height-three
+start with two height-two neighbors, because it supports
+a leaf. The starts are at distance six, so the four
+cross distances between the two height-two neighbor
+pairs are four, by the upper bound through the root
+and the lower bound via the starts. The two internal
+distances are positive and at most two. This is impossible.
+There are therefore at most four far vertices.
+
+With maximum degree five, raw edge capacities for the
+claw give a radius-two ball of size at most fifteen.
+For \(K_{2,3}\) the bound is fourteen. In the one-edge
+deletion case use edges \(01,13,14,23,24\) to label
+the neighborhood. The only possible sole neighbors at
+height two are \(0,3,4\) by \ttid{missingSingleParents}.
+Their capacities are \(3,2,2\), and the others have
+capacities \(1,2\). So again the ball has at most fourteen
+points. Adding the far vertices gives order at most
+nineteen in all three cases.
+
+For a four-cycle with an isolated neighbor \(z\), the
+\ttid{squareIsolateProfiles} test gives two classes of
+far rows. The first has offset \(+1\) at \(z\) and
+at least three rim offsets \(-1\). The second has offset
+\(-1\) at \(z\) and at least three rim offsets \(+1\).
+Only \(z\) can be the sole height-two neighbor
+(\ttid{squareIsolateSingleParents}). Thus \(A=4,B=8\)
+and the ball has at most fourteen vertices. The two
+far classes have no cross edge. For different classes use
+the \(z\) coordinate when the first vertex is no lower
+than the second, or an opposite-sign rim coordinate
+in the other order. The distance lower bound is two
+in either case.
+
+Two first-class vertices share at least two rim positions
+with offset \(-1\), so their distance is the height
+difference or \(h+k-2\). As above they form monotone
+paths from height three, with at most two vertices per
+path. The starts of different paths have distance four
+and cannot share a height-two neighbor. Each
+one-vertex path needs one height-two neighbor, and
+each two-vertex path needs two to support its terminal
+leaf. None of these height-two neighbors meets \(z\),
+because their height-three neighbor is at distance four
+from \(z\). Each needs at least two of the eight external
+rim edges. Thus the first class contributes at most four
+vertices. Two second-class vertices share at least two
+rim offsets \(+1\). Their distance is the height
+difference, since the sum \(h+k+2\) is longer than
+the route through \(z\) of length \(h+k-2\). They form
+at most one path. For a two-vertex path its start
+would require two height-two neighbors \(y,y'\).
+These neighbors can meet only \(z\) at height one.
+Choose two rim anchors at distance four from the start.
+Both \(y,y'\) are at distance three from each anchor
+by the distance lower bound through the start and the
+upper bound through the root. Thus the four-point
+condition forces \(d(y,y')=6\), contradicting their
+common neighbor \(z\). The total order is again at most
+\(14+4+1=19\).
+
+It follows that all degree-five vertices have pentagonal
+open neighborhoods. If an edge has three common neighbors,
+neither endpoint can be a degree-five vertex with a
+pentagonal neighborhood. At a degree-four endpoint its
+neighborhood is a claw, excluded above. We have proved
+that each edge belongs to at most two triangles.
+
+\subsection{Excluding a pentagonal neighborhood}
+
+Let \(v\) have degree five and denote its rim by
+\(a_0,\ldots,a_4\), subscripts modulo five. Use \(h=d(v,x)\)
+for an exterior point. The offset tests above, evaluated
+by \ttid{wheelFarProfiles} and \ttid{wheelNearProfiles},
+give the following rows up to rotation:
+\[
+\begin{gathered}
+ S_i=(-1,0,1,1,0),\qquad D_i=(-1,-1,0,1,0),\\
+ E_i=(-1,-1,0,-1,0),\qquad (-1,-1,-1,-1,-1).
+\end{gathered}
+\]
+Rows start at rim index \(i\).
+The last two kinds occur only at height two. In the all-minus
+case, the exterior point and \(v\) share all five neighbors
+and both have degree five. Each rim vertex already has four
+neighbors whose induced graph contains a four-cycle. It cannot
+have another neighbor, because its neighborhood would then
+be a pentagon. Connectedness would give order seven.
+
+For \(S_i\), going toward \(a_i\) stays in its type, since
+the set of nearest rim vertices only increases along
+an ascendant edge. A comparison with the two adjacent
+offset-\(+1\) anchors gives distance equal to the height
+difference between points of \(S_i\): the alternative sum
+is excluded by the path through \(a_i\). Thus this type,
+with its rim origin, is a unique shortest path. For pairs
+of types of heights \(h,k\), the following table gives the
+necessary distances. Its entries follow from the indicated
+two anchors: the possible distances are the two coordinate
+differences in absolute value or the two coordinate sums.
+For every chosen pair of anchors the two triangles formed
+with one external vertex are strict. Lower bounds from
+other rim coordinates and upper bounds via closest rim
+vertices select the entries shown.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Types&Anchors&Distance or conclusion\\
+\midrule
+\(S_i,S_{i+1}\)&\(a_{i+2},a_{i-1}\)&\(|h-k|+1\)\\
+\(S_i,S_{i+2}\)&\(v,a_{i+1}\)&\(h+k\)\\
+\(S_i,D_i\)&\(v,a_{i-1}\)&\(k-h\), with \(k>h\)\\
+\(D_i,D_{i+1}\)&\(a_i,a_{i+2}\)&\(|h-k|+1\)\\
+\(D_i,D_{i+2}\)&\(v,a_{i-1}\)&impossible\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first and fourth rows the candidate sum is
+\(h+k+1\) or \(h+k-1\), respectively, and the rim route is
+at least one shorter. The larger of the two coordinate
+differences is \(|h-k|+1\). In the second and last rows
+the coordinate differences at the two closest rim vertices
+rule out \(|h-k|\). In the last row the route through adjacent
+closest vertices also rules out \(h+k\). In the third row
+the route through \(a_i\) rules out \(h+k\), and the
+\(a_{i+1}\) coordinate with the \(a_i\) coordinate gives
+\(k>h\). Reflection gives \(S_{i+1},D_i\).
+Disjoint closest sets of an \(S\) type and a \(D\) type
+cannot be adjacent. A step changing height would violate
+inclusion of the closest sets, and at equal height the
+\(D\) type has a \(-1\) in one of the \(S\) type's two
+positions of offset \(+1\).
+
+There are at most two \(D\) types, with adjacent rim edges
+when there are two. There cannot be three consecutive \(S\)
+types. Their height-two representatives exist, and the
+table would make the first and third have distance four
+although both are adjacent to the middle one. Thus there
+are at most three \(S\) types, contained in a rotated
+copy of \(\{0,1,3\}\).
+
+For each \(D_i\) apply the anchor lemma in
+Section~\ref{sec:anchor} to \(v,a_i,a_{i+1}\).
+Its double-angle class \(\{a_i,a_{i+1}\}\) can contain
+only \(D_i\) and \(E_i\). If \(E_i\) occurs, its three
+closest rim vertices cannot shrink along ascendant
+edges to a \(D_i\) type. The class is a single path,
+so these two types cannot both occur. Thus each \(D_i\)
+is itself a unique shortest path. If it starts at height
+two, the table shows that \(S_i,S_{i+1}\) are empty.
+If its start is at height \(k\ge3\), the predecessors
+towards its two closest rim vertices must be in
+\(S_i,S_{i+1}\) at height \(k-1\); an \(E\) predecessor
+has too many closest vertices. These predecessors are
+the last points of their respective \(S\) paths, by the
+table. The \(D_i\) path can be appended to either of
+the two \(S\) paths as a unique shortest path beginning
+at that rim vertex; any such shortest path ascends
+through the corresponding \(S\) and \(D\) classes.
+If two \(D\) types occur, both start at height two.
+Mixed starting heights give conflicting requirements
+on the common \(S\) type. Two higher starts require
+three consecutive \(S\) types.
+
+Suppose a special point \(E_0\) exists. It meets
+\(a_0,a_1,a_3\). No other exterior neighbor of \(a_3\)
+is possible: at degree five its neighborhood would have
+to be a pentagon, whereas the \(E_0\) point is adjacent
+to at most one other member. Any higher vertex with
+\(a_3\) closest would have to descend through this only
+entry, and its closest set would contain three rim
+vertices. Thus \(S_3,D_2,D_3\) are absent. A height-two
+\(S_0\) point would make \(a_0\) degree five and would
+itself have at most one neighbor in that pentagonal
+neighborhood. This excludes \(S_0\) and, by reflection,
+\(S_1\). A height-two \(D_0\) would give a third common
+neighbor on \(a_0a_1\), and a higher one needs the just
+excluded \(S\) types. Only \(S_2,S_4,D_1,D_4\) remain
+among the ordinary types. At most one of the last two
+occurs, and it starts at height two, preventing the
+corresponding \(S_2\) or \(S_4\).
+
+A second special point is \(E_1\) or \(E_4\): it must
+avoid \(a_3\), and another \(E_0\) would give a third
+common neighbor on the same rim edge. With \(E_1\),
+the reflected or rotated restrictions just proved remove
+the remaining ordinary types. More explicitly, its three
+closest vertices are \(a_1,a_2,a_4\), and \(a_4\) is
+the rim vertex with no other exterior neighbor. The
+only further special orientations avoiding both \(a_3\)
+and \(a_4\) are the two already present, which cannot
+repeat. The case \(E_4\) follows by reflection. The order
+is then at most eight.
+
+With just one special point there is no edge from it to
+a higher layer, by inclusion of the closest sets.
+Its offsets differ by two from the remaining \(S\)
+types in a rim position, and the other \(D\) types,
+if present, cannot share an edge with the remaining
+\(S\) type. The two \(S\) types are nonadjacent at positive
+height. Each remaining \(S\) path therefore has at most
+one exterior point, or its terminal leaf would have
+a support of degree two. The possible \(D\) path has
+no cross-type edges above height two, and thus has at
+most two exterior points. Counting at most one \(D\)
+path and at most one \(S\) path when \(D\) occurs,
+the order is at most ten. The special cases are all
+inconsistent with \(n\ge20\).
+
+It remains to cover the graph by unique shortest paths
+when only the ordinary types occur.
+Write \(S_i\) for its path including \(a_i\), even when
+there are no exterior points of that type. If a shortest
+path from a rim vertex to a target of height \(k\) has
+length \(k\), it uses exactly one same-height step,
+and all other steps ascend. The closest sets increase on
+the ascending steps. We use this to verify the following
+covers.
+\begin{itemize}
+\item With no \(D\), rotate the \(S\) set into \(\{0,1,3\}\).
+Use \(a_4a_0\) followed by \(S_0\), \(a_2a_1\) followed
+by \(S_1\), and \(va_3\) followed by \(S_3\).
+The first two extra rim vertices have no exterior
+neighbor, so the unique same-height step is the
+indicated rim edge. The last path uses the unique closest
+rim vertex to its target.
+\item If a sole \(D_0\) starts high, append it to \(S_0\)
+and extend the latter at the rim to \(a_4\).
+The extra vertex has no exterior neighbor, and only
+\(a_0\) among the two closest rim vertices meets \(a_4\).
+The other two paths are \(a_2\) followed by \(S_1\),
+and \(v\) followed by \(S_3\).
+\item If a sole \(D_0\) starts at height two, then
+\(S_0,S_1\) are empty. If the other \(S\) types are contained
+in \(\{2,3\}\), use \(a_4,a_0,D_0\), \(a_1,S_2\),
+and \(v,S_3\). An ascending step from \(a_1\) into
+\(D_0\) cannot lead to \(S_2\) with at most one
+same-height step, since those types have no edge.
+The set \(\{3,4\}\) is the reflection. If contained in
+\(\{2,4\}\), use \(a_1,D_0\), \(a_3,S_2\), \(a_0,S_4\),
+and the extra vertex \(v\). In this last case \(a_3\) has
+no exterior neighbor, and \(D_0\) cannot lead directly
+to \(S_4\), again forcing the indicated rim edges.
+\item If \(D_0,D_1\) both occur, the possible \(S\)
+types are \(3,4\). Join \(S_4\) across \(a_4a_0\) to
+\(D_0\), and \(S_3\) across \(a_3a_2\) to \(D_1\).
+The remaining edge is \(va_1\). To go from height
+\(h\) of \(S_4\) to height \(k\) of \(D_0\), one must
+go through the rim, since the two groups have no
+exterior cross edges. First reaching \(a_3\) costs
+at least \(h\), versus \(h-1\) for \(a_4\).
+Entering the \(D\) group requires one of \(a_0,a_1,a_2\),
+and climbing to the target costs at least \(k-1\).
+Only \(a_0\) of these three meets \(a_4\).
+Thus the minimum \(h+k-1\) forces \(a_4a_0\)
+and the two unique monotone segments. The other joined
+path is symmetric.
+\end{itemize}
+The covers give at most seven marks, proving that degree
+five is impossible in a minimum witness.
+The common-neighbor bound follows from the neighborhood classification
+in this section, so this completes Proposition~\ref{prop:max-degree}.

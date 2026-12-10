@@ -1,0 +1,372 @@
+\section{Blocks and triangle-free graphs}
+
+Throughout we use the following consequence of \(\gp(G)\le3\).
+Every four distinct vertices have a tight distance triangle. In
+particular, four vertices partitioned into two pairs are in general
+position if the four cross distances are all \(d>0\) and each
+internal distance is positive and less than \(2d\). Every set
+of mutually visible marks meets a unique shortest path in at most
+two points, since each subpath is the unique shortest path between
+its endpoints.
+
+\subsection{The block and leaf reductions}\label{sec:blocks}
+
+\begin{lemma}\label{lem:block-reduction}
+A minimum witness has one nontrivial block. Its other edges are
+pendant edges at distinct vertices of that block, and it has at most
+three leaves.
+\end{lemma}
+
+\begin{proof}
+Call a component of \(G-v\) a path branch if adding \(v\) gives a
+path with endpoint \(v\). A non-path branch has two distinct
+vertices equidistant from \(v\). Indeed, if every nonempty distance
+layer of the branch is a singleton, the edges between consecutive
+layers give the path. No edge can skip a layer. For an equidistant
+pair in a branch, any vertex of another branch is equidistant from
+the pair. It is also on no shortest path between them, since paths
+between vertices of one branch cannot leave and return through
+the cut vertex. Thus the pair and any vertex of another branch
+form a strict triangle.
+
+There cannot be four branches at a cut vertex, since one vertex
+from each would form a general position four-set. There cannot
+be two non-path branches, since two equidistant pairs would do
+the same. A non-path branch and two other branches also give
+a four-set, using the pair in the non-path branch and one vertex
+in each of the other two. A tree has \(\mu=\gp\), since all its
+shortest paths are unique. If \(G\) has a cycle, the block-cut
+tree and these restrictions imply it has one nontrivial block.
+All edges off that block belong to pendant paths with distinct
+attachments. A split in any pendant tree, or two paths at the
+same attachment, would give two branches in addition to the
+non-path branch toward the block.
+
+A mutual-visibility set of size at least three has at most one
+point on a pendant path including its attachment. If it contains
+two and has a point outside, the nearer point blocks the farther
+one. If all marks lie on the path, at most two are possible.
+The same holds for general position sets. Shortening a pendant
+path to one edge preserves these two extremal parameters: map an
+internal selected point to the new leaf. Shortest paths between
+points outside the path never enter it. From a selected point
+on the path to a point outside, the extra length occurs on both
+sides of any collinearity test in which that point is an endpoint.
+It cannot be the middle point. The block portions of all
+shortest paths are preserved, so avoidance is preserved as well.
+Conversely, keeping just the attachment and the first vertex of
+the original path gives the shortened graph as a geodesically
+convex induced subgraph. The argument also works when only some
+of the pendant paths are shortened. In a minimum witness every
+pendant path is consequently one edge. Four leaves are themselves
+a general position four-set, so there are at most three.
+\end{proof}
+
+\subsection{Triangle-free graphs}\label{sec:trianglefree}
+
+Cicerone, Di Stefano and Klav{\v z}ar \cite{cicerone} characterize
+triangle-free graphs with \(\mu=3\). We bound \(\mu\) under the
+different hypothesis \(\gp\le3\).
+
+\begin{proposition}\label{prop:trianglefree}
+If \(G\) is triangle-free and \(\gp(G)\le3\), then \(\mu(G)\le7\).
+\end{proposition}
+
+For these graphs every neighborhood is independent, so four
+neighbors would be in general position and \(\Delta(G)\le3\).
+We will use a simple distance observation. Suppose two vertices
+\(u,v\) have positive equal distances to a point \(x\), and
+positive equal distances to another point \(y\). If the two
+triangles on \(\{u,v\}\) with \(x\) and \(y\) are strict, the
+four-point condition forces \(d(x,y)\) to be either the
+difference or the sum of the distances to one of \(u,v\).
+When \(d(u,x)=d(v,x)\) and \(d(u,y)=d(v,y)\), this gives
+the two values \(|d(u,x)-d(u,y)|\) and \(d(u,x)+d(u,y)\).
+
+\begin{lemma}\label{lem:even-four}
+If \(G\) is bipartite, contains a four-cycle and has \(\gp(G)\le3\),
+then \(\mu(G)\le7\).
+\end{lemma}
+
+\begin{proof}
+Fix a four-cycle \(A,B,C,D\). From any point the four edge
+increments of distance are \(+1\) or \(-1\) by bipartite
+parity and sum to zero. Up to a rotation the increment patterns
+are \(+,+,-,-\) and \(+,-,+,-\).
+The former has one minimum, at some \(u\), with values
+\(i+d_C(u,w)\) for \(i=d(x,u)\). The latter has two opposite
+minima at height \(i\), and the other two values are \(i+1\).
+Call the first type a column at \(u\). By comparing two
+positive-height column vertices with the two neighbors
+of \(u\) on the cycle, the observation forces their
+distance to be \(|i-j|\) or \(i+j+2\). The route through \(u\)
+rules out the sum. Every shortest path from a vertex in
+the column to \(u\) maintains \(u\) as the unique closest
+cycle vertex: a tie or a closer second vertex along that
+path would give the same inequality at its starting point.
+There is at most one point per height. Hence the whole
+column, including \(u\), is a unique shortest path.
+
+\columnsfigure
+
+Suppose the opposite pair \(A,C\) occurs. For its type at
+height \(i\ge2\), a predecessor toward \(A\) is either
+in the \(A\) column or of the same double type, by the
+four distance coordinates. Likewise for \(C\). If neither
+predecessor is of the double type, they are distinct points
+of the \(A\) and \(C\) columns at height \(i-1\). Their
+distances to \(B,D\) are all \(i\), and they share the
+original point as a neighbor, so their distance is two.
+Together with \(B,D\) they contradict the four-point condition.
+Thus every double-type point descends within its type to
+height one. The height-one point is unique and uses the
+third incident edge of \(A,C\), leaving their ordinary
+columns empty at positive height. Two double-type points of
+heights \(i,j\ge2\) have distance \(|i-j|\) or \(i+j\),
+by comparison with \(A,C\). The path through the shared
+height-one point has length at most \(i+j-2\). A shortest
+path toward \(A\) must descend in the same double type
+because the ordinary \(A\) column is empty. Hence this
+type together with \(A\) is a unique shortest path.
+If only type \(AC\) occurs, the paths covering the graph are
+that type extended to \(A\) and the two columns at \(B,D\),
+with \(C\) left over. If type \(BD\) also occurs, extend it
+to \(B\) and leave \(C,D\) as single vertices. The path
+capacity two gives at most seven marks in either case.
+
+If no double type occurs, cross-column edges join only
+adjacent columns at equal heights, as follows by comparing
+distances to their two roots. Two positive-height points
+in opposite columns have distance \(|i-j|\) or \(i+j+2\),
+by comparison with the other two cycle vertices. Any path
+needs two horizontal steps as well as its height difference,
+so the distance is \(i+j+2\). If a column meets both
+neighbors at positive heights \(i,j\), the resulting route
+between the opposite columns has length \(|i-j|+2\), a
+contradiction. The cross edges at positive height therefore
+use a matching of cycle edges. Extend it to a perfect
+matching \(AB,CD\). Assign signed height \(-i\) to \(A,B\)
+and \(i+1\) to \(D,C\). The joined columns through \(AD\)
+and \(BC\) are two unique shortest paths: every edge
+between them preserves signed height, so it cannot occur
+when the lower bound by signed height difference is attained.
+Thus at most four marks occur in this case.
+\end{proof}
+
+\begin{lemma}\label{lem:even-long}
+If \(G\) is bipartite with no four-cycle and \(\gp(G)\le3\),
+then \(\mu(G)\le6\).
+\end{lemma}
+
+\begin{proof}
+For a tree, \(\mu(G)=\gp(G)\le3\). Otherwise let \(C\) be a shortest cycle of
+length \(2k\), \(k\ge3\). It is isometric since a shortcut
+would produce a shorter cycle. It is also geodesically convex.
+If a geodesic leaves and returns, take a segment \(Q\) with
+only its endpoints on \(C\). Its length \(r\le k\) equals
+the corresponding shorter arc length. Replace that arc
+by \(Q\) to obtain another isometric \(2k\)-cycle. Choose
+an internal position of the replaced arc with vertices \(u,v\)
+in the two cycles. The two original cycle vertices at
+distance \(k-1\) from \(u\) remain in both cycles. Their
+four distances to \(u,v\) are all \(k-1\), their mutual
+distance is two, and \(0<d(u,v)\le r\le k<2(k-1)\).
+This gives a forbidden four-set.
+
+Fix \(x\) outside \(C\). The \(2k\) increments of \(f=d(x,\cdot)\)
+along \(C\) are \(k\) plus signs and \(k\) minus signs.
+At a turning position \(i\), the three cycle points
+\(i-1,i+1,i+k\) have consecutive arc lengths \(2,k-1,k-1\)
+and form a strict triangle. The first two are at equal
+distance from \(x\). Convexity excludes \(x\) between any
+two of these cycle points. Therefore one of the
+two arcs of length \(k-1\), beginning at \(i+1\) or \(i+k\),
+must consist entirely of one sign. If there are at least
+four turns, a run of \(k-1\) leaves just one step of its
+sign for another run, so there are exactly four runs.
+A single long run can explain at most two turns. If
+there are two long runs, they are of opposite signs and,
+up to rotation and reversal of signs, the word is
+\( +^{k-1},-^{k-1},+,-\). The turn at zero requires a
+long run starting at \(1\) or \(k\), although the two
+runs start at \(0,k-1\). Thus there are only two turns.
+The distance profile is a unique closest cycle vertex
+and the cycle distance plus a constant.
+
+The same column proof applies, now comparing with the
+two vertices at cycle distance \(k-1\) from the root
+(mutual distance two). Cross-column edges can only join
+adjacent columns at equal heights. Take the lowest
+positive cross edge, between columns 0 and 1 at height
+\(h\). Height one would give a four-cycle. For \(h\ge2\)
+the two predecessors at height \(h-1\) have distance exactly
+three, by bipartite parity and the route through their
+successors. Compare them with cycle positions \(k-1,k+2\),
+also at distance three. The four cross distances are
+\(h+k-3\) or \(h+k-2\), at least two and differing by at
+most one. Each triangle from these four vertices has one side
+of length three. Its other two sides differ by at most one
+and sum to at least four, so all triangles are strict.
+Figure~\ref{fig:cycle-layers} locates the four vertices.
+Thus there are no cross edges at positive height.
+At most three positive-height columns exist. Take one
+positive-height vertex from each of four different columns.
+A geodesic between any two must descend to their origins and
+traverse the cycle before ascending. An excursion up a third
+column returns to its same origin and cannot occur on a geodesic.
+The four selected vertices are therefore in general position.
+If there are any marks outside a column, that column contains
+at most one positive-height mark. At most three marks lie on
+\(C\), since for four cyclically ordered marks both arcs
+between the first and third meet another mark, and \(C\)
+is convex. These bounds give at most six marks, or just
+two if all lie on a single pendant path, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:odd-convex}
+In a triangle-free graph with \(\gp(G)\le3\), shorter arcs of a
+shortest odd cycle are unique geodesics.
+\end{lemma}
+
+\begin{proof}
+Let \(C\) be a shortest odd cycle of length \(2k+1\), \(k\ge2\).
+It is isometric. A shorter path than the shorter arc
+gives two closed walks with the two arcs, one odd and
+both shorter than \(C\). Any odd closed walk contains an
+odd cycle of no greater length. In fact the shorter arc
+between any two cycle vertices is the unique geodesic.
+Replacing it by an equal-length geodesic gives an odd
+closed walk of the same length. Such a walk cannot repeat
+a vertex, apart from its closing vertex, since the split
+at a repetition gives a shorter odd closed walk. Thus it
+is another isometric odd cycle. At an internal position
+where the two arcs differ, call their vertices \(u,v\).
+The two original cycle vertices at distance \(k\) from \(u\)
+remain in the replaced cycle, are adjacent, and have
+distance \(k\) from \(v\). Moreover \(0<d(u,v)\le k\)
+by going through the common nearer endpoint. This is a
+forbidden four-set.
+\end{proof}
+
+\begin{lemma}\label{lem:ladder-run}
+Fix the distance layers from a root in a graph with \(\gp(G)\le3\).
+Consider two disjoint ascending paths with one vertex on each
+of a consecutive set of layers. Suppose that in every interior
+layer the two vertices are adjacent and that in each endpoint
+layer they are nonadjacent. There can be no such pair of paths
+with at least one interior layer.
+\end{lemma}
+
+\begin{proof}
+Let \(\delta\ge2\) be the difference between the endpoint
+layers. The nonadjacent endpoint pairs have internal distances
+in \(\{2,3\}\), since the first or last interior edge provides
+a walk of length three. Two cross distances equal \(\delta\)
+along the ascending paths and the other two are in
+\(\{\delta,\delta+1\}\), by the layer lower bound and a route
+crossing one interior edge. In every triangle the two cross
+distances differ by at most one and sum to at least
+\(2\delta\ge4\). The internal side lies strictly between this
+difference and sum. This gives a forbidden four-set.
+\end{proof}
+
+\cyclelayersfigure
+
+\begin{lemma}\label{lem:odd-columns}
+Let \(G\) be triangle-free and nonbipartite with \(\gp(G)\le3\).
+At a shortest odd cycle \(C\), every exterior vertex lies in a
+column. The positive-height columns form singleton components
+and adjacent pairs joined at all their common heights. There
+are at most two such components, and if one is a pair, the
+other is at most a singleton.
+\end{lemma}
+
+\begin{proof}
+Write \(|C|=2k+1\), \(k\ge2\), and use Lemma~\ref{lem:odd-convex}.
+The graph is subcubic since every neighborhood is independent.
+
+For a point \(x\) outside \(C\), its distance function has
+a constant edge \(uv\) on the odd cycle: the increments
+are \(0,\pm1\) and sum to zero. Let \(w\) be the opposite
+cycle vertex, at distance \(k\) from both \(u,v\).
+The triple \(u,v,w\) is strict and no two cycle vertices
+have a geodesic through \(x\). The four-point condition
+then gives \(|d(x,w)-d(x,u)|=k\). Both \(k\)-step arcs
+from \(w\) to \(u,v\) saturate every distance step. Thus the
+profile is a constant plus or minus \(d_C(w,\cdot)\).
+For the minus sign, \(u,v\) have higher, nonadjacent
+successors on the cycle. Descend from \(uv\) along both
+predecessors while they are adjacent. Predecessors exist
+at positive height, are distinct by triangle-freeness,
+and are unique while the endpoints are adjacent and
+each already has a successor, by subcubicity. The descent
+must end with nonadjacent predecessors before reaching
+the singleton root. This gives the run prohibited by
+Lemma~\ref{lem:ladder-run}.
+Only the plus sign remains.
+
+We again have one unique geodesic column at each cycle
+vertex, by comparing same-column points to the adjacent
+antipodal pair and then following a geodesic to the root.
+A cross-column edge must join adjacent columns at equal
+height. Whenever both adjacent columns exist at a height,
+there is such an edge. Otherwise take the first absent
+edge and use the root at distance \(k\) from the two
+column origins on \(C\). The run starts at the origins
+and is preceded on the cycle by nonadjacent predecessors
+at distance \(k-1\) from the root. Its end is the pair
+missing its edge. Lemma~\ref{lem:ladder-run} again applies.
+
+Three consecutive columns cannot all have positive height.
+Number their origins \(0,1,2\), take their height-one
+vertices at 0 and 2 and the cycle points 1 and \(k+1\).
+The height-one pair has distance two through the middle
+column, and each is at distance two from 1. The remaining
+three distances are \(k,k+1,k\) (in some order).
+All four triangles are strict. Thus each positive-height
+component of columns is a singleton or an adjacent pair.
+If origins \(c,d\) of two different such components have
+cycle distance \(s<k\), number them \(0,s\) and choose
+cycle points \(k,k+1+s\). These two points have distance
+\(s+1\), whereas their distance-coordinate difference
+from either origin is \(s\). For positive-height vertices
+\(p,q\) over \(c,d\), respectively,
+\(d(p,q)=h(p)+h(q)+s\), since the route must reach height
+zero and take at least \(s\) horizontal steps. Each of the
+two selected cycle points is off the short \(c,d\) arc.
+Hence its two distances to \(p,q\) sum to more than
+\(d(p,q)\) and their difference is smaller than \(d(p,q)\).
+These comparisons make the four-set strict. Thus origins
+of different positive components are at mutual cycle
+distance \(k\). There are at most two components, and if
+one is an adjacent pair the other can only be the singleton
+opposite their edge. Indeed the cycle-distance-\(k\)
+graph of the origins is a cycle, and the common
+cycle-distance-\(k\) neighbor of consecutive origins is unique.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:trianglefree}]
+The bipartite cases follow from Lemmas~\ref{lem:even-four}
+and \ref{lem:even-long}. For the nonbipartite case use
+Lemmas~\ref{lem:odd-convex} and \ref{lem:odd-columns}. At most
+three marks are on \(C\). For four cyclic
+intervals between marks, two consecutive intervals have
+sum at most \(k\), and their arc is the unique geodesic.
+If a positive-height mark is present, at most two marks
+are on \(C\). To see this, a shortest path to a cycle mark
+projects to the unique short arc from the column origin.
+All vertices of the arc after the origin are visited
+at height zero: if the route passes first to the paired
+column at positive height, it must descend there before
+leaving the two-column component, or to reach the paired
+origin as its destination. Thus each direction from the
+origin contributes at most one mark. If the origin itself
+is marked, only the direction through the paired column
+can lead to a further cycle mark without passing through
+that origin. Within a singleton positive component at
+most one mark can coexist with a mark elsewhere. A paired
+component contributes at most four marks by unique shortest
+paths, and any other positive component contributes at
+most one. Together with the at most two cycle marks,
+this proves the bound seven.
+\end{proof}

@@ -1,0 +1,75 @@
+\section{Index of finite checks}\label{app:lean}
+
+Each group gives the namespace and the manuscript location. The namespaces \ttid{SixVertices}, \ttid{FiveVertices},
+\ttid{Diamond} and \ttid{SingleTriangle} are nested within
+\ttid{TriangleDiskPorts}. The full Lean types and source locations are
+given in the supplement \ttid{LEAN-STATEMENTS.md}. Rows describing
+predicates identify the test definitions used to build the inputs.
+
+\begingroup
+\small
+\renewcommand{\codeid}[1]{\mbox{\footnotesize\texttt{\detokenize{#1}}}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.45\linewidth} >{\raggedright\arraybackslash}p{.52\linewidth}@{}}
+\toprule
+Declaration & Assertion or test \\
+\midrule
+\endfirsthead
+\toprule
+Declaration & Assertion or test \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{Global, Sect.~\ref{sec:finite}}\\*
+\ttid{acceptedCertificateIsUnsat} & Successful LRAT check implies unsatisfiability of the input CNF. Appendix~\ref{app:ledger} identifies the 34 input pairs.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{NeighborhoodProfiles}, Sect.~\ref{sec:neighborhood}}\\*
+\ttid{possibleProfile}, \ttid{possibleSecondLayer} & Row predicates. They test the differences and the four-point condition, with the exceptional sum case enabled at height two.\\
+\ttid{clawCommonZero}, \ttid{missingCommonZero}, \ttid{completeCommonZero} & Far rows have offsets zero at the specified extra coordinate, respectively 3, 1 and 0 in the source labeling.\\
+\ttid{missingSingleParents} & The only possible sole-neighbor indices in the one-edge-deleted case are \(0,3,4\).\\
+\ttid{squareIsolateProfiles}, \ttid{squareIsolateSingleParents} & The two sign classes exhaust the far rows. The sole-neighbor list is \([4]\).\\
+\ttid{wheelFarProfiles}, \ttid{wheelNearProfiles} & For the five-wheel, all 10 far and 16 near rows are in the respective explicit lists.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{Sect.~\ref{sec:square-wheel}}\\*
+\ttid{squareWheelFarProfiles}, \ttid{squareWheelNearProfiles} & For the four-wheel, both lists have length 11 and their rows belong to rotations of the four displayed patterns.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{Sect.~\ref{sec:five}}\\*
+\ttid{squareWheelWithExtraNoRimNeighbor} & A height-two row with no pair of adjacent closest rims has no closest rim.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{TriangleSurfaceArithmetic}, Sect.~\ref{sec:disks}}\\*
+\ttid{residueBases}, \ttid{growGaps}, \ttid{growTriangles} & The eight listed gap quadruples have successive sums 20 to 27 and make all triangles strict. Adding two to each gap preserves the required gap and triangle predicates.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{TriangleDiskPorts}, Sect.~\ref{sec:long}}\\*
+\ttid{eight_midpoints}, \ttid{seven_midpoints} & All midpoint options are eliminated for eight strip vertices. At seven, the four cross distances must contain two of the specified exterior edges or be one of the three displayed arrays.\\
+\ttid{seven_double_edge_neighbors}, \ttid{seven_single_edge_neighbors} & The row enumerations for the two port-edge patterns leave the neighbor restrictions used in the connected-strip argument.\\
+\ttid{seven_external_bridge} & Each of the three remaining exterior distance rows produces a strict four-set in the revised port metric.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{HeightNormalization}, Lemma~\ref{lem:height-cutoff}}\\*
+\ttid{weak_and_strict_preserved}, \ttid{mixed_side_sum_slack}, \ttid{core_side_sum_slack} & A common lowering preserves weak and strict triangle predicates if the lowered mixed-side sum exceeds the fixed side. The stated size bounds guarantee the slack.\\
+\ttid{affine_mixed_side_preserved}, \ttid{height_gap_preserved} & A slope-one constraint between height and mixed distance, and the difference of two heights, are preserved by common lowering.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{SixVertices}, Sect.~\ref{sec:short}}\\*
+\ttid{profiles}, \ttid{distance_two_neighbors} & The four-port enumeration returns no height-one row when the two ears have distance two.\\
+\ttid{chord_ears_have_no_external_neighbor}, \ttid{chord_unequal_by_one} & In the chord case no ear can have an exterior neighbor, and both reflected unequal-shoulder rows fail.\\
+\ttid{strip_profiles}, \ttid{no_direct_join} & With ear distance three every row lies in one of the five strip families. No permitted height difference allows an edge from the left ear or shoulder types to the right ones.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{FiveVertices}, Sect.~\ref{sec:five}}\\*
+\ttid{strip_profiles}, \ttid{port_neighbors} & All core rows belong to the explicit eleven-row table. The port-neighbor options equal the listed seed tables.\\
+\ttid{port_extension_restrictions} & Rows 1 and 5 have no extension. Row 4 can extend only at the indicated seed indices and distance.\\
+\ttid{no_ear_shoulder_edge_at_first_layer}, \ttid{no_ear_shoulder_edge_at_higher_layers} & No ear--shoulder edge from an entry to height two, or between extensions of height gap zero or one.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{Diamond}, Sect.~\ref{sec:short}}\\*
+\ttid{local_profiles}, \ttid{two_shoulders_excluded} & All surviving core rows occur in the twelve-row table. The two shoulder entries are incompatible.\\
+\ttid{shared_ear_excludes_joint_shoulder}, \ttid{distinct_ears_seed} & A shared ear entry with a shoulder entry forbids the joint-shoulder extension. Distinct ear entries with a shoulder give exactly the six distance arrays.\\
+\ttid{distinct_ear_profiles}, \ttid{no_later_joint_ear_type} & The six seeds force the listed rows. A joint-ear row cannot appear at height two or ascend from the two indicated predecessor types.\\
+\ttid{double_track_start_distance_ne_two} & The two mixed double-type starts cannot be at distance two at any enumerated height.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{SingleTriangle}, Sect.~\ref{sec:single}}\\*
+\ttid{possible_seed_patterns}, \ttid{extension_when_two_seed_vertices_are_close} & Exactly six sorted seed patterns pass. The two close-pair seeds in the statement forbid extensions in types \(S_0,D_{12}\).\\
+\ttid{separated_third_branch}, \ttid{distant_seed_at_height_two} & Two other seeds forbid cross-branch edges. In the equilateral seed each singleton extension at height two has a distance four to another entry.\\
+\addlinespace[2pt]
+\multicolumn{2}{@{}l}{\ttid{MutualVisibility.SharpSeven}, Fig.~\ref{fig:sharp}}\\*
+\ttid{gp_upper}, \ttid{a_general_position_triple}, \ttid{visible_seven}, \ttid{no_visible_eight} & The one-edge-deleted graph has general position number three and mutual-visibility number seven.\\
+\end{longtable}
+\endgroup

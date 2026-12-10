@@ -4,16 +4,18 @@ CHECK Assembly
 'MutualVisibility.assemble_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MutualVisibility.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MutualVisibility.minimal_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK ShortestRoutes
-'MutualVisibility.avoiding_distance_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK TriangleAnchor
-CHECK MarkedRouteModel
-'MutualVisibility.Graph.marked_route_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.Graph.four_point_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.Graph.between_iff_distance_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK NeighborhoodEnumeration
-CHECK Prism
-'MutualVisibility.Graph.prism_excludes_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK SharpSeven
+'MutualVisibility.SharpSeven.gp_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'MutualVisibility.SharpSeven.a_general_position_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MutualVisibility.SharpSeven.visible_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MutualVisibility.SharpSeven.no_visible_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK CheckCertificates
+CHECK NeighborhoodProfiles
+'NeighborhoodProfiles.squareWheelWithExtraNoRimNeighbor' does not depend on any axioms
+'NeighborhoodProfiles.degreeThree0' does not depend on any axioms
+'NeighborhoodProfiles.degreeFiveC4' does not depend on any axioms
+'NeighborhoodProfiles.pathsDegreeThree1' does not depend on any axioms
+CHECK TriangleSurfaceArithmetic
 CHECK TriangleDiskPorts
 'TriangleDiskPorts.SixVertices.distance_two_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
 'TriangleDiskPorts.SixVertices.chord_ears_have_no_external_neighbor' depends on axioms: [propext, Lean.ofReduceBool]
@@ -45,61 +47,9 @@ CHECK TriangleDiskPorts
 'TriangleDiskPorts.seven_single_edge_neighbors' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
 'TriangleDiskPorts.seven_external_bridge' depends on axioms: [Lean.ofReduceBool]
 'TriangleDiskPorts.lift_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK PathCover
-'MutualVisibility.Graph.single_angle_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK Leaves
-'MutualVisibility.Graph.no_four_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK NeighborhoodBound
-'MutualVisibility.Neighborhood.no_seven_neighbors' depends on axioms: [propext,
- Classical.choice,
- Lean.ofReduceBool,
- Quot.sound]
-CHECK NearCompleteNeighborhood
-'MutualVisibility.Graph.eccentricity_of_complete_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK TriangleSeedModel
-'MutualVisibility.Graph.single_triangle_seed_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.Graph.single_triangle_possible_patterns' depends on axioms: [propext,
- Classical.choice,
- Lean.ofReduceBool,
- Quot.sound]
-'MutualVisibility.Graph.single_triangle_111_excludes_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK SharpSeven
-'MutualVisibility.SharpSeven.gp_upper' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
-'MutualVisibility.SharpSeven.a_general_position_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.SharpSeven.visible_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.SharpSeven.no_visible_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK CheckCertificates
-CHECK NeighborhoodProfiles
-'NeighborhoodProfiles.squareWheelWithExtraNoRimNeighbor' does not depend on any axioms
-'NeighborhoodProfiles.degreeThree0' does not depend on any axioms
-'NeighborhoodProfiles.degreeFiveC4' does not depend on any axioms
-'NeighborhoodProfiles.pathsDegreeThree1' does not depend on any axioms
-CHECK TriangleSurfaceArithmetic
-CHECK BipartiteCycleArithmetic
-'BipartiteCycleArithmetic.square_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BipartiteCycleArithmetic.threshold_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BipartiteCycleArithmetic.opposite_columns' depends on axioms: [propext, Quot.sound]
-'BipartiteCycleArithmetic.even_shift_not_start' depends on axioms: [propext, Classical.choice, Quot.sound]
-'BipartiteCycleArithmetic.first_rung_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK TwoLeafOddCycle
-'TwoLeafOddCycle.strip_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoLeafOddCycle.saturation_intermediate' depends on axioms: [propext, Quot.sound]
-'TwoLeafOddCycle.odd_cycle_antipode_not_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoLeafOddCycle.saturated_sign_count' depends on axioms: [propext, Quot.sound]
-'TwoLeafOddCycle.equal_excess_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoLeafOddCycle.two_replacements_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoLeafOddCycle.parallel_pairs_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TwoLeafOddCycle.even_cycle_replacements_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK TriangleAnchorArithmetic
-CHECK AttachmentWindow
-CHECK SplitGeodesic
-CHECK LeafAnchors
-'LeafAnchors.outside_interval_distance' depends on axioms: [propext]
-'LeafAnchors.three_branch_distances_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
-CHECK BipartiteRailArithmetic
-CHECK MarkedEndpointBox
-CHECK SharpOddVisibility
-
-CHECK ShortestRoutes (last addition)
-'MutualVisibility.avoiding_distance_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
-'MutualVisibility.no_eight_at_order_at_most_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK HeightNormalization
+'HeightNormalization.weak_and_strict_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightNormalization.mixed_side_sum_slack' depends on axioms: [propext, Quot.sound]
+'HeightNormalization.core_side_sum_slack' depends on axioms: [propext, Quot.sound]
+'HeightNormalization.affine_mixed_side_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HeightNormalization.height_gap_preserved' depends on axioms: [propext, Quot.sound]

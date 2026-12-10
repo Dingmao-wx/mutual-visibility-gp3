@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\DisableLigatures{encoding=T1,family=lmtt}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage{xurl}
+\newcommand{\gp}{\operatorname{gp}}
+\newcommand{\dist}{d_G}
+\newcommand{\codeid}[1]{\mbox{\texttt{\detokenize{#1}}}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ttid}[1]{\ifmmode\text{\codeid{#1}}\else\codeid{#1}\fi}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\input{figures}
+\title{Mutual visibility in graphs with general position number three}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the mutual-visibility number of a finite connected graph
+of general position number at most three is at most seven. An
+eight-vertex graph attains the bound. This settles the existence
+question for general position number three and mutual-visibility
+number at least eight. We use distance profiles at triangle
+components and finite checks, including LRAT certificates for the
+small orders. For each finite check we give the conditions that
+extract its input from a putative counterexample.
+\end{abstract}
+
+\noindent\textbf{Keywords.} General position number, mutual visibility,
+shortest paths, graph distance, SAT certificates.
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 05C12,
+05C69, 68V05.
+
+\section{Introduction}
+
+Graphs are finite, simple and connected unless otherwise specified.
+A triple of distinct vertices is \emph{collinear} if one lies on a
+shortest path between the other two. Equivalently, one of its distance
+triangle inequalities is an equality. The general position number
+\(\gp(G)\) is the maximum size of a set containing no collinear
+triple \cite{manuelklavzar}. A set \(S\) is mutually visible if every pair of distinct
+vertices of \(S\) has a shortest path avoiding \(S\) internally.
+The maximum size of such a set is \(\mu(G)\) \cite{distefano}.
+
+Shallcross et al.\ \cite[Section 6.2]{mobile} report that
+G.~Erskine found examples with general position number three and every
+mutual-visibility number from three through seven, communicated to them
+privately in 2025. The survey of Ullas Chandran,
+Klav\v{z}ar and Tuite \cite[Section 6]{survey} asks whether seven can be
+exceeded. Bil\`o et al.\ \cite[Section 6]{bilo} study the ratio
+\(\mu(G)/\gp(G)\) on diameter-two graphs as the order grows. Here the
+general position number is fixed and the order and diameter are
+unrestricted.
+
+\begin{theorem}\label{thm:main}
+If \(\gp(G)\le3\), then \(\mu(G)\le7\). The bound is attained by a
+graph with \(\gp(G)=3\).
+\end{theorem}
+
+\input{definitions}
+
+\subsection{Proof dependencies}
+
+\prooffigure
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\toprule
+Step & Hypotheses used in addition to the marked witness conditions \\
+\midrule
+Lemma~\ref{lem:block-reduction} & Minimum order for the shortening conclusion and the leaf structure.\\
+Prop.~\ref{prop:trianglefree} & Triangle-free. The degree bound three follows from this assumption.\\
+Prop.~\ref{prop:finite-bounds} & The local formulas use the witness conditions alone. The fixed-order formulas use minimum order, including the block and leaf structure where flagged. The degree cap five applies after the local exclusions.\\
+Prop.~\ref{prop:max-degree} & Minimum order, \(m\ge5\), \(n\ge20\), and the inherited cap five.\\
+Prop.~\ref{prop:disks} & Minimum order, \(n\ge20\), \(\Delta\le4\), and at most two triangles on each edge.\\
+Props.~\ref{prop:long} and \ref{prop:short} & Minimum order, the cap four, the triangle-component description, and \(n\ge20\) where a bounded core is ruled out by its order.\\
+Prop.~\ref{prop:isolated} & Subcubic and containing an isolated triangle. The argument uses the path capacities and the six seed patterns.\\
+\bottomrule
+\end{tabular}
+\caption{Availability and use of the reductions. The order bounds refer
+to the order of the whole graph.}
+\label{tab:hypotheses}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, using the results below]
+Take a witness of minimum order. Proposition~\ref{prop:trianglefree}
+gives a triangle. Proposition~\ref{prop:finite-bounds} gives \(m\ge5\)
+and \(n\ge20\). Proposition~\ref{prop:max-degree} gives maximum degree
+at most four and at most two triangles on each edge.
+Proposition~\ref{prop:disks} makes every triangle component a path square.
+Propositions~\ref{prop:long} and \ref{prop:short} leave only components
+of order three. If some vertex had four neighbors, the neighbors would
+have to induce two incident edges to prevent a general position
+quadruple. Those edges yield two triangles sharing a vertex in a
+component of order at least four. The witness is therefore subcubic.
+Proposition~\ref{prop:isolated} rules out the remaining isolated triangle.
+
+For sharpness, delete one edge between the two parts of size three
+from \(K_{2,3,3}\). This graph has diameter two. In a diameter-two
+graph a general position set induces a disjoint union of cliques.
+Conversely, such an induced graph contains no induced three-vertex
+path, which is exactly a collinear triple at diameter two.
+See also the general characterization in \cite{anandgp}.
+The complement of the example is \(K_2\cup K_3\cup K_3\) with one
+edge joining the two triangles. It has no induced \(K_4\), diamond,
+\(C_4\), claw or four-vertex independent set, the five complements
+of four-vertex disjoint unions of cliques. Thus
+\(\gp(G)=3\), with a part of size three giving equality. Mark all
+vertices except one vertex of the part of size two. The omitted
+vertex joins every nonadjacent marked pair by a path of length two.
+\end{proof}
+
+\sharpfigure
+
+\input{preliminaries}
+\input{finite-verification}
+\input{neighborhoods}
+\input{triangle-disks}
+\input{triangle-components}
+\input{isolated-triangle}
+\input{extremal-order-eight}
+\input{verification}
+\bibliographystyle{plain}
+\bibliography{references}
+\input{verification-ledger}
+\end{document}

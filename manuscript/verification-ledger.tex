@@ -1,0 +1,74 @@
+
+\clearpage
+\appendix
+\section{Formula ledger}\label{app:ledger}
+
+Every fixed-order row uses the distinguished path and
+single-vertex minimality clauses. \emph{Walk} and \emph{Metric}
+identify the alternative distance encodings of
+Section~\ref{sec:order-cnf}. X denotes lexicographic
+ordering, R the path-minimality clauses, G the degree-five
+cap and the two local general-position constraints, L the
+leaf and support clauses, and I the additional three-leaf
+interval implications. The five L rows without I are
+historical files that predate those implications.
+The manifest records this setting explicitly. Each of these five
+archived formulas is weaker than the formula with the I clauses
+added. Its unsatisfiability implies unsatisfiability after adding I.
+The current generator reproduces all five from their recorded
+settings without adding I. The final
+column is the first ten characters of the DIMACS SHA-256.
+The manifest contains the full value, file identifier and
+paired certificate. The two local rows are the formulas
+of Section~\ref{sec:metric-cnf}.
+
+\small
+\begin{longtable}{@{}rrrllrl@{}}
+\toprule
+\(n\)&\(m\)&\(D_0\)&Encoding&Extra families&Clauses&SHA-256 prefix\\
+\midrule
+\endfirsthead
+\toprule
+\(n\)&\(m\)&\(D_0\)&Encoding&Extra families&Clauses&SHA-256 prefix\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+- & $\le3$ & - & Local & - & $128\,608$ & \texttt{2d4447a0e2} \\
+- & $4$ exact & - & Local & - & $581\,997$ & \texttt{2379b1a140} \\
+12 & 5 & 5 & Walk & - & $63\,085$ & \texttt{9bbca77a34} \\
+13 & 5 & 6 & Walk & - & $117\,770$ & \texttt{1931f1daed} \\
+13 & 6 & 6 & Walk & - & $117\,771$ & \texttt{1765950e85} \\
+14 & 5 & 7 & Walk & - & $203\,123$ & \texttt{13bc3e2227} \\
+14 & 6 & 7 & Walk & - & $203\,123$ & \texttt{d1840040ad} \\
+14 & 7 & 7 & Walk & - & $203\,124$ & \texttt{084e1d04a7} \\
+15 & 5 & 8 & Walk & X & $330\,302$ & \texttt{a766c37096} \\
+15 & 6 & 8 & Walk & X & $330\,268$ & \texttt{dc8041c5bb} \\
+15 & 7 & 8 & Walk & - & $330\,022$ & \texttt{c6f590d638} \\
+15 & 8 & 8 & Walk & - & $330\,023$ & \texttt{4f830c0bf2} \\
+16 & 5 & 9 & Walk & X & $511\,959$ & \texttt{facfbecbaf} \\
+16 & 6 & 9 & Walk & X & $511\,919$ & \texttt{c7a7e43e27} \\
+16 & 7 & 9 & Walk & X & $511\,879$ & \texttt{ae0db58c0a} \\
+16 & 8 & 9 & Walk & X & $511\,839$ & \texttt{1d6b16474c} \\
+17 & 5 & 8 & Walk & X, R & $510\,929$ & \texttt{f8b0919b2f} \\
+17 & 6 & 10 & Walk & X, R & $778\,291$ & \texttt{9e5d73c8d9} \\
+17 & 7 & 10 & Walk & X, R & $776\,858$ & \texttt{30ad710708} \\
+17 & 8 & 10 & Walk & X, R & $774\,747$ & \texttt{6b4151967f} \\
+17 & 9 & 10 & Walk & X, R & $772\,366$ & \texttt{fc34c6a39c} \\
+18 & 5 & 9 & Metric & X, R, G, L & $849\,644$ & \texttt{a1e73d244b} \\
+18 & 6 & 9 & Metric & X, R, G, L & $849\,753$ & \texttt{ff6898c97f} \\
+18 & 7 & 10 & Walk & X, R, G & $984\,298$ & \texttt{18936f39ed} \\
+18 & 8 & 10 & Walk & X, R & $933\,718$ & \texttt{155bfb029f} \\
+18 & 9 & 10 & Walk & X, R & $930\,842$ & \texttt{fae9198767} \\
+18 & 10 & 10 & Walk & X, R & $927\,868$ & \texttt{82fd65f214} \\
+19 & 5 & 10 & Metric & X, R, G, L & $1\,221\,618$ & \texttt{250f4cae6f} \\
+19 & 6 & 9 & Metric & X, R, G, L+I & $1\,021\,774$ & \texttt{f75c7fa662} \\
+19 & 7 & 10 & Metric & X, R, G, L & $1\,220\,914$ & \texttt{880a9e3880} \\
+19 & 8 & 11 & Metric & X, R, G, L & $1\,439\,967$ & \texttt{6b8aa1275e} \\
+19 & 9 & 11 & Metric & X, R, G, L+I & $1\,437\,442$ & \texttt{14e594cea4} \\
+19 & 10 & 11 & Metric & X, R, G, L+I & $1\,433\,791$ & \texttt{2a25d9856b} \\
+19 & 11 & 11 & Metric & X, R, G, L+I & $1\,430\,214$ & \texttt{acc13ceee0} \\
+\end{longtable}
+\normalsize
+
+\input{lean-ledger}

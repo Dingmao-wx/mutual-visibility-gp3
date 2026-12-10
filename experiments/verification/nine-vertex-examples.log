@@ -1,0 +1,2 @@
+PASS complete n=9 D=2 gp=3 mu=7 gp4_checked=126 eight_sets_checked=9 single_intermediaries=[1, 2]
+PASS two-deletions n=9 D=2 gp=3 mu=7 gp4_checked=126 eight_sets_checked=9 single_intermediaries=[]

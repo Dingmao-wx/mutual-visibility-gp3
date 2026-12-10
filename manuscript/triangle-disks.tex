@@ -1,0 +1,281 @@
+\section{Triangle anchors and the shape of the components}
+\label{sec:disks}
+
+The triangle-anchor decomposition controls repeated distance types.
+After excluding square links, the curvature count forces the
+remaining triangle components to be path squares.
+
+\begin{proposition}\label{prop:disks}
+Every triangle component of a minimum witness is a path square.
+\end{proposition}
+
+\subsection{The six paths from a triangle}\label{sec:anchor}
+
+\begin{lemma}\label{lem:anchor}
+Let \(A=\{a,b,c\}\) be a triangle whose edges have at most two
+common neighbors each. For a vertex \(x\notin A\), let
+\(h(x)=d(x,A)\), and let \(C(x)\) be the set of closest
+vertices of \(A\). For each of the six nonempty proper subsets
+of \(A\), its vertices form one possibly empty unique shortest
+path. A singleton type starts at height one and can be extended
+to its anchor vertex. A double type starting above height one
+has two predecessors, one in each of its singleton types.
+\end{lemma}
+
+\begin{proof}
+Distances to \(A\) are \(h\) or \(h+1\). All three cannot
+equal \(h\), since \(A\) together with such a point is
+in general position. Along an edge increasing height,
+\(C(x)\) increases by inclusion. For two points of the
+same type, choose two corners to which each has equal
+distances. The corners are adjacent, so the four-point
+condition gives either the difference or the sum of the
+two distances to these corners.
+
+For a singleton type \(\{a\}\), use \(b,c\). The sum is
+\(h(x)+h(y)+2\), excluded by the route through \(a\).
+The distance is the height difference, so each height
+contains at most one point and any geodesic between
+two such points ascends through the same type.
+A lowest vertex must have height one, by taking a
+predecessor to \(a\). Thus adjoining \(a\) still gives
+a unique shortest path.
+
+For type \(\{a,b\}\), use \(a,b\). The possible distances
+are \(|h(x)-h(y)|\) and \(h(x)+h(y)\). A vertex has
+at most one same-type neighbor in each adjacent layer:
+two in one layer would be within distance two and would
+have distance twice their height. The only exception to
+that argument is height one, at which there is at most one
+such vertex by the common-neighbor hypothesis on \(ab\).
+There are no same-layer edges within the type. Hence its
+connected components are monotone paths. An equality to the
+height difference forces a geodesic in the type and in its
+component, by inclusion of closest sets. Different components
+have mutual distances given by the sum of heights.
+
+Suppose the lowest points of two components are \(x,y\),
+at heights \(h,k\). If both heights are at least two,
+their predecessors toward \(a\) are in the singleton type
+\(\{a\}\), since neither component extends farther down.
+Thus \(d(x,y)\le |h-k|+2<h+k\). Two starts at height one
+are impossible. For \(h=1<k\), the two singleton predecessors
+\(u,v\) of \(y\) have distances \(k\) to \(x\), from the
+lower bound through \(y\) and the upper bounds through
+\(a,b\). Their distances to \(c\) are also \(k\).
+Now \(d(x,c)=2\) and \(1\le d(u,v)\le2\), so these four
+vertices are in general position. This excludes two
+components and proves the assertion about predecessors.
+\end{proof}
+
+\anchorfigure
+
+If a corner \(a\) has degree two, no exterior vertex can have
+\(a\) closest: a shortest path to a closest corner ends with
+an exterior edge. The other two singleton classes together
+with their roots and the remaining double class give three
+unique shortest paths, plus the point \(a\). A witness cannot
+have such a corner.
+
+We also use the following count. If every corner has degree
+at least three, each belongs to a nonempty positive type.
+At most two positive paths give at most seven marks even with
+all three corners. If there are exactly three positive paths,
+assign each corner to a different path containing it in its
+closest set. Assign a singleton first. With two singletons
+the remaining corner is in the remaining double. With one
+singleton the remaining two corners can be assigned to the
+two distinct double types containing them collectively. With
+no singletons assign cyclically to the three doubles. A corner
+with no singleton path can be appended to its assigned double:
+the double begins at height one and the shortest route from that
+corner descends in the double class, since there is no corresponding
+singleton. These paths cover the graph with capacity six.
+Thus a witness needs at least four nonempty positive types in
+this situation.
+
+\subsection{A square neighborhood and its exterior paths}
+\label{sec:square-wheel}
+
+Let \(v\) have a four-cycle neighborhood \(a_0,\ldots,a_3\).
+In a minimum witness \(\Delta(G)\le4\), so every rim vertex
+has at most one exterior edge and the hub has none.
+The argument applies to any square wheel with those capacity
+conditions. An exterior vertex has height \(h=d(v,x)\).
+The offset test from Section~\ref{sec:neighborhood}, including
+the separate second-layer test, gives exactly the following
+candidate rim rows up to rotation:
+\[
+ (-1,0,1,0),\quad(-1,0,-1,0),\quad
+ (-1,-1,-1,0),\quad(-1,-1,-1,-1).
+\]
+The assertions \ttid{squareWheelFarProfiles} and
+\ttid{squareWheelNearProfiles} check these rows. Call a
+height-two point an entry. The closest-rim sets of entries
+are disjoint by the one-edge rim capacities. Each exterior
+point inherits its closest set as a union of entry sets.
+Indeed, a geodesic descending to any closest rim vertex must
+pass through its unique entry, and inclusion along the ascent
+retains that entry's closest set.
+
+\wheelfigure
+
+No two entry sets can first merge at a point of height
+\(l\ge3\). Each incoming geodesic has a predecessor of height
+\(l-1\) in a single entry class. If all the incoming entry
+sets are singletons, choose two opposite closest rim
+vertices, say \(a_0,a_2\), and their two predecessors.
+These do not meet, since their equal-height offsets differ
+by two in a rim coordinate. Their distance through the new
+point is two, and both have distance \(l-1\) to \(a_1,a_3\).
+This is a forbidden four-set. If a multi-vertex entry set
+and a singleton \(\{a_j\}\) are used, the multi-vertex set
+contains the opposite pair \(a_{j-1},a_{j+1}\). Both the
+new point and the singleton predecessor have distance
+\(l-1\) to this pair, again giving a forbidden four-set
+since the former two are adjacent. If both incoming sets
+are multi-vertex sets, they are the two opposite pairs.
+The new point and either predecessor are both at distance
+\(l-1\) from the other pair, giving the same contradiction.
+
+Each surviving entry class is a unique shortest path.
+For a singleton use the hub and a neighboring rim vertex
+as the equal-distance reference pair. The sum option is
+excluded by going through the closest rim vertex. For a
+multi-vertex class choose an opposite pair in its closest
+set. For points of heights \(h,k\ge3\), the sum option
+is \(h+k-2\), excluded by a route of length \(h+k-4\)
+through the common entry. A point's distance to its own
+entry is its height minus two. Thus there is one vertex
+per occupied height and a geodesic attaining the height
+difference stays in the class, since closest sets can
+only increase along it. The path can be extended to
+any closest rim vertex; downward geodesics have the
+same entry. Distinct classes meet only at equal heights
+if they have an edge.
+
+If an entry has all four rim vertices closest, its degree
+and the four rim degrees are full, giving order six.
+If a three-vertex entry occurs, or there are two opposite
+pair entries, there are at most two exterior paths.
+Extend them to different rim vertices. The remaining
+wheel vertices are covered by one edge and a vertex,
+so there are at most seven marks.
+If there is one opposite pair \(\{a_0,a_2\}\), only
+the singleton classes for \(a_1,a_3\) can remain.
+For opposite singleton types, the equal-distance
+comparison with the hub and a shared offset-zero
+rim vertex gives distance \(|h-k|\) or \(h+k\).
+The two opposite roots give the lower bound
+\(|h-k|+2\), so the distance is \(h+k\).
+The opposite singleton paths cannot meet each other,
+or both meet the double path: meeting both would
+give a route of length \(|h-k|+2<h+k\) at the
+contact heights. Extend the double path to \(a_0\),
+and extend an unattached singleton path through its
+own rim vertex to \(a_2\). This extension is unique
+since the exterior part has only its own entry into
+the wheel. It may be just an edge if that singleton
+is absent. The other singleton path includes its
+rim vertex, leaving only \(v\).
+If all entries are singletons, positive-height edges
+use a matching of rim pairs. Indeed opposite singletons
+have distance \(h+k\), so two contacts at a common
+column would again give the shorter route. Extend
+the matching to \(a_0a_1,a_2a_3\), and assign signed
+heights \(1-h\) to the first two paths and \(h\) to
+the other two, taking the rim height to be one and
+the hub's signed height zero. The paths joined through
+\(a_0a_3\) and \(a_1a_2\) are unique geodesics.
+A path attaining the signed height difference cannot
+use any same-level cross edge or enter the hub from
+the first side. These two paths and the hub suffice.
+This excludes the four-cycle neighborhood in a witness.
+
+\subsection{From triangle links to path squares}
+
+Use all the triangles as two-simplices. The link of a
+vertex is its open neighborhood with isolated vertices
+deleted. It has maximum degree at most two by the
+edge common-neighbor bound. It is connected: two link
+components containing edges would supply an induced
+\(2K_2\) in the neighborhood and hence a general position
+four-set. There is no triangle in a link, and a
+four-cycle link would be the square neighborhood just
+excluded. Thus every link is a path and each triangle
+component is a triangulated surface with all its
+vertices on the boundary. The triangle dual graph,
+with edges for shared sides, is connected because the
+vertex links are connected.
+
+For a component write \(V,E,F\) for its numbers of
+vertices, edges and faces, and \(B\) for its boundary
+size, with \(B=V\). The identity \(3F=2E-B\) gives
+\[
+ \sum_{x\in V}(4-\deg_T x)=6(V-E+F)=6\chi .
+\]
+Each term is nonnegative since graph degrees are at
+most four. The connected dual has \(E-B\) edges, so
+\(\chi=F-(E-B)\le1\). If \(\chi=0\), every component
+degree is four, so there are no edges in the whole
+graph outside this component. Every face has exactly
+one boundary edge: two would create a degree-two
+vertex, and \(F=B\). The dual is a cycle. Number its
+faces \(f_i\) cyclically and let \(x_i\) be the
+common vertex of the two nonboundary edges of \(f_i\).
+It belongs to \(f_{i-1},f_i,f_{i+1}\), and its
+degree-four link path implies it belongs to just these
+three. These face triples differ for distinct \(i\),
+as \(n\ge20\). Thus all \(x_i\) are distinct and
+\(f_i=\{x_{i-1},x_i,x_{i+1}\}\). The graph is \(C_n^2\).
+
+In \(C_n^2\) the cyclic distance is halved and
+rounded upward. Four vertices in cyclic order with
+the following successive gaps give general position
+four-sets for the orders \(20\) through \(27\), respectively:
+\[
+ \begin{gathered}
+ (5,5,5,5),\ (5,5,5,6),\ (5,5,5,7),\ (5,5,5,8),\\
+ (5,5,7,7),\ (5,7,6,7),\ (5,7,7,7),\ (5,7,8,7).
+\end{gathered}
+\]
+\ttid{TriangleSurfaceArithmetic.lean} checks the base orders by
+substitution in the distance formula.
+Increase every gap by two; consecutive distances
+increase by one and opposite distances by two.
+All strict triangle inequalities persist. This excludes
+\(\chi=0\), and the dual is therefore a tree.
+
+A leaf of the dual contributes a distinct
+degree-two boundary vertex and hence two units to the
+sum of curvature six. There are at most three such
+leaves and at most one trivalent dual vertex.
+When the dual is a path, every new face introduces one
+new vertex: the component has \(F+2\) vertices and
+each step introduces at most one. Begin with
+\(x_0,x_1,x_2\), and let the next shared edge be
+\(x_1x_2\); choose the initial orientation of this edge
+so that the third face shares \(x_2x_3\), if present.
+Thereafter sharing \(x_ix_{i+2}\) with the next face
+after \(x_ix_{i+1}x_{i+2}\) would make \(x_i\) incident
+with four faces, including the preceding two. Its
+boundary degree would be at least five. Thus the
+faces are exactly the consecutive triples and the
+component is a path square.
+
+If the dual branches at a face, its three corners
+are already each incident with three faces. Continuing
+any of the branches beyond its first face would add
+a fourth face at one of these corners. Thus there
+are exactly six vertices, with one triangle on each
+edge of a central triangle. Its three corners have
+degree four, and for an anchor at the central triangle
+all exterior types are double types: every first
+step from an anchor into the exterior begins in a
+double. Each double path can be extended to a
+distinct closest corner. Monotonicity forces the
+step from that corner to the corresponding ear, so
+each extension is a unique shortest path. The three
+paths cover the graph, giving at most six marks.
+Consequently every triangle component of a minimum
+witness is a path square.

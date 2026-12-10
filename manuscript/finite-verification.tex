@@ -1,0 +1,391 @@
+\section{The finite exclusions}\label{sec:finite}
+
+\begin{proposition}\label{prop:finite-bounds}
+Every witness has \(m\ge5\). Every minimum witness has \(n\ge20\).
+\end{proposition}
+
+The first assertion uses the local formulas. The second first bounds
+the ordinary diameter of a minimum witness and then uses the fixed-order
+formulas. We give the graph-to-formula implication separately in each
+case.
+
+We write \(n=|V(G)|\), \(D=\operatorname{diam}(G)\), and
+\(t=n-8\) for a witness. A shortest \(u,v\)-path can be chosen with
+at most two marks. Replace the subpath between its first and last
+marks by an avoiding shortest path, if necessary
+\cite[Lemma 2.4]{distefano}. Consequently \(D\le t+1\).
+
+\subsection{The bounded marked-distance formulas}\label{sec:metric-cnf}
+
+The generator \ttid{local_routes_cnf.py} first introduces one-hot
+distance variables \(X_{ij,r}\) for the eight marked labels, with
+\(1\le r\le M\). One-hot means a clause asserting at least one
+value and one negative clause for each pair of different values.
+For each pair \(a,b\) and each proposed length
+\(\ell\in\{2,\ldots,M\}\), introduce \(\ell-1\) private internal
+labels \(w_i\). Their constraints are guarded by \(X_{ab,\ell}\).
+If the guard is true, select an actual marked-avoiding shortest
+path and put its internal vertices at these labels. Distances from
+\(w_i\) to a mark belong to
+\[
+ [1,M+\min(i,\ell-i)].
+\]
+The lower bound follows from avoidance and the upper bound from
+the two path endpoints. Distances between two internal labels of
+this path equal their position differences and are at most
+\(\ell-2\). The guarded path clauses force the position differences
+also for the endpoint pairs. For an inactive guard, choose an
+arbitrary value in each private one-hot domain.
+
+For each triple in a context, the code enumerates the product of
+the three one-hot domains. For an ordered list of lengths
+\(r_1\le r_2\le r_3\), the clause under that value assignment either
+forbids \(r_1+r_2<r_3\), forces the equality indicator if
+\(r_1+r_2=r_3\), or forces its negation if \(r_1+r_2>r_3\).
+Each four-label clause is the disjunction of the four equality
+indicators. A context consists of the marks alone or the marks
+together with one active path. Its actual vertices are all distinct.
+Labels belonging to different paths need not denote different
+vertices, since these formulas have no joint contexts between
+paths. Sorting the free mark labels by \(d(0,\cdot)\) is a
+relabelling. For exact marked diameter four, first place a pair
+realizing it at labels \(0,1\).
+
+The formulas with \(M=3\) and with exact marked diameter four have
+128608 and 581997 clauses. Their accepted certificates imply
+\(m\ge5\). A path realizing \(m\) contains at least four unmarked
+vertices, so \(n\ge12\).
+
+\subsection{Fixed-order formulas}\label{sec:order-cnf}
+
+Use labels \(0,\ldots,n-1\), with \(S=\{0,\ldots,7\}\). Let \(U_{ij,k}\)
+mean \(d(i,j)\le k\). For distinct vertices \(U_{ij,0}=0\) and
+\(U_{ij,D_0}=1\), where \(D_0\) is a justified diameter bound for
+the branch. In particular \(A_{ij}=U_{ij,1}\) represents adjacency.
+The generator uses equivalence clauses when an auxiliary defines
+a full Boolean AND or OR. For example, \(z\leftrightarrow
+(x\land y)\) is encoded by
+\((\neg z\lor x),(\neg z\lor y),(z\lor\neg x\lor\neg y)\).
+Here constants are implemented by a unit literal and its negation.
+Given a graph with diameter at most \(D_0\), evaluate the
+equivalences using its actual distances and paths. For auxiliary
+flags subject to one-way implications, the construction below
+gives a choice satisfying those implications.
+
+\paragraph{Walk recurrence.}
+In the default encoding use
+\[
+ U_{ij,k}\ \leftrightarrow\
+ U_{ij,k-1}\ \lor\!
+ \bigvee_{v\notin\{i,j\}} (A_{iv}\land U_{vj,k-1})
+ \qquad (i<j,\ 2\le k\le D_0).
+\]
+Dropping a repeated initial step from a walk cannot destroy an
+at-most-length bound. A shortest path of length greater than one
+provides the first internal vertex for the displayed recurrence.
+For a mark \(i\) and destination \(j>i\), let \(Q_{ij,k}\) mean a
+walk of length at most \(k\) with unmarked internal vertices.
+For \(k=1\) use adjacency. For \(k\ge2\) use
+\[
+ Q_{ij,k}\ \leftrightarrow\
+ Q_{ij,k-1}\ \lor\!
+ \bigvee_{v\notin S,\ v\ne j}(Q_{iv,k-1}\land A_{vj}).
+\]
+For two marks require \(U_{ij,k}\Rightarrow Q_{ij,k}\).
+The at-most interpretation permits walks to be shortened, and
+for an actual witness the avoiding shortest path proves this
+implication for every \(k\). The last level for an unmarked
+destination is unused and can be omitted.
+
+\paragraph{Metric recurrence.}
+The \ttid{--metric-encoding} alternative sets the same
+\(U_{ij,k}\) to their actual distance thresholds. This satisfies
+monotonicity and \(U_{sa,k}\Rightarrow U_{sb,k+1}\) whenever
+\(a,b\) are adjacent, in each orientation. Interpret
+\(\ttid{down}(s,a,b)\) as the conjunction of adjacency and
+\(d(s,b)=d(s,a)+1\). The code imposes the implication from
+\(\ttid{down}\) to adjacency and to
+\(U_{sa,k}\leftrightarrow U_{sb,k+1}\) for \(0\le k<D_0\).
+For each \(b\ne s\), there is either a direct edge \(sb\) or such
+a predecessor \(a\) on a shortest path. From a marked root \(s\),
+set \(\ttid{reachable_avoiding}(s,a)\) for an unmarked \(a\) just
+when an avoiding shortest path from \(s\) reaches \(a\). A true
+flag must follow from an edge or a true flag at an unmarked
+predecessor with a \(\ttid{down}\) step. For each other marked
+destination the same disjunction is required unconditionally.
+A predecessor of the chosen avoiding shortest path supplies the
+required term.
+
+\paragraph{General position.}
+The auxiliary exact-distance literal is
+\(U_{ij,k}\land\neg U_{ij,k-1}\). For each triple, take the OR
+over all three choices of middle vertex and all lengths \(a,b>0\)
+with \(a+b\le D_0\) of the conjunction expressing distances
+\(a,b,a+b\). The four-vertex clauses require one such triple.
+The \ttid{--local-gp} clauses additionally forbid a four-clique
+and four independent neighbors of one vertex. Both would have
+all triples noncollinear.
+
+\subsection{Justification of every extra clause family}
+
+\paragraph{Distinguished path and label ordering.}
+Fix a marked pair at distance \(m\), label it \(0,1\) and label
+the interior of a chosen avoiding shortest path \(P\) consecutively
+starting at 8. Impose its edges, the length-\(m\) exact-distance
+literal and all upper bounds \(d(i,j)\le m\) for marks. The
+remaining marks and the unmarked vertices off \(P\) can be sorted
+within their own groups. Without \ttid{--lex-distances} sort by
+adjacency to 0 with neighbors first. With that flag sort by
+\((d(0,\cdot),d(1,\cdot))\) in ascending lexicographic order.
+The code uses first-coordinate threshold implications and
+second-coordinate implications guarded by equality of the first
+coordinate. Before sorting, orient \(P\) so that 0 is at most as
+far as 1 from the set of the other six marks. The first free
+mark, 2, then satisfies \(d(0,2)\le d(1,v)\) for all \(v=2,\ldots,7\).
+These operations leave the labels of the interior of the chosen
+oriented path fixed.
+
+\paragraph{Single-vertex minimality.}
+For each unmarked \(v\) there must be nonadjacent distinct
+neighbors \(i,j\) having no common unmarked neighbor other than
+\(v\). Otherwise delete \(v\). Each occurrence of \(v\) on a
+shortest path between retained vertices lies between two
+nonadjacent neighbors. An alternate unmarked neighbor replaces
+\(v\) without changing length or introducing a mark. This
+preserves all retained distances and the visibility of \(S\).
+In \ttid{--minimal-order} select one such pair by setting a
+\(\ttid{needed}(v,i,j)\) flag to true. The other flags can be
+false. In particular an unmarked leaf is impossible.
+
+\paragraph{Path minimality.}
+Every connected component of \(G-V(P)\) contains a mark. To
+delete a component without marks, replace any excursion through
+it by the segment of \(P\) with the same endpoints. The segment
+has the same length because both are shortest. Its interior
+does not contain either endpoint mark of \(P\).
+Furthermore, every internal edge of \(P\) has a bypass in
+\(G\) through vertices off \(P\). Otherwise it is a bridge,
+because \(P\) is induced and no off-path component connects the
+two sides of the break. A bridge with unmarked endpoints \(u,v\)
+can be contracted, keeping \(u\) as the label of the merged
+vertex. Distances within either side stay fixed, and distances
+across the bridge decrease by one. A collinearity equality
+among retained vertices remains an equality because the two
+terms on each side count the same number of crossings.
+Avoiding marked shortest paths also map to avoiding shortest
+paths. This contradicts minimality. The \ttid{--route-minimal}
+propagation variables are assigned ordinary reachability
+within the allowed off-path vertex set, truncated at the specified
+number of steps. For the first set of clauses, every unmarked
+off-path vertex can reach a mark with no other marks in the
+interior by truncating at the first mark. For a break of \(P\)
+the two parts supply two boundary sets of the connecting
+off-path component. A simple off-path path with the specified
+boundary edges is within the propagation depth. This satisfies
+the corresponding crossing disjunction.
+
+\paragraph{Degree clauses.}
+A neighborhood is triangle-free and every four vertices in it
+must contain incident edges. On six neighbors, \(R(3,3)=6\)
+gives an independent triple \(A\). Each vertex of the remaining
+triple \(B\) meets at least two members of \(A\), otherwise a
+quadruple on \(A\) has no incident edges. Any two vertices of
+\(B\) share a neighbor in \(A\), so \(B\) is independent as well.
+The missing cross edges form a matching, and two missing cross
+edges would give an induced \(2K_2\) on their endpoints.
+A seventh neighbor must meet at least two vertices of each
+part, creating a triangle in the neighborhood. Thus
+\(\Delta(G)\le6\). If a vertex has degree six and a point \(x\)
+is at distance \(h\ge3\) from it, each independent triple in its
+neighborhood must have distances \(h-1\) and \(h+1\) to \(x\)
+among its entries. Indeed, three equal pair distances of two
+and the fourth point force a difference of two, since a sum
+of two distances to \(x\) is at least four. Pairing the near
+vertex of each side with the far vertex of the other side
+gives two different missing cross edges. The degree-six vertex
+therefore has eccentricity at most two, whence \(m\le4\).
+Thus \ttid{--degree-cap}~\texttt{5} is safe once the local certificates
+have been applied. The sequential-counter clauses admit a
+valuation by the threshold counts of the successive prefixes
+of the incident-edge list. Here and in the leaf cardinality
+clauses the counter bounds apply to counts in the actual graph.
+
+\paragraph{Leaves and their supports.}
+Section~\ref{sec:blocks} proves that a minimum witness has at most
+three leaves, each attached to a different vertex of its unique
+nontrivial block. All leaves are marked by vertex minimality.
+A support cannot be marked, since it separates its leaf from
+the other marks, and has degree at least three, since the block
+supplies two edges. The \(\ttid{leaf}\) flag is the negation of
+the disjunction of incident edge pairs. In a connected witness it
+means degree one. Set \(\ttid{support}\) to the conjunction of
+that flag and adjacency to the unmarked support. This satisfies the
+support capacity and cardinality clauses.
+
+The additional leaf-interval clauses, present in the four I rows
+in Appendix~\ref{app:ledger}, concern three
+marked leaves \(a,b,c\) and another mark \(x\). Write
+\(I(u,v)=\{z:d(u,z)+d(z,v)=d(u,v)\}\) and set
+\(d(a,b)=t_a+t_b\), \(d(a,c)=t_a+t_c\), \(d(b,c)=t_b+t_c\).
+The pairwise sums of \(u_i(z)=d(i,z)-t_i\) are nonnegative.
+If \(x\) belongs to two leaf intervals and misses the third,
+rename the leaves so that \(u(x)=(-r,r,r)\), \(r>0\).
+On avoiding \(a,b\) and \(a,c\) paths take \(y,z\) at the
+same distance from \(a\) as \(x\). All three are outside
+\(I(b,c)\). For any two distinct vertices outside \(I(b,c)\),
+applying the four-point condition with these two leaves shows
+that their distance is the larger of their absolute coordinate
+differences to \(b,c\). Leaf vertices cannot be middle points,
+and neither outside vertex can be between \(b,c\).
+In particular the two coordinates distinguish these vertices.
+It follows that \(u(y)=(-r,r,r+\eta)\) and
+\(u(z)=(-r,r+\xi,r)\) with \(\eta,\xi>0\).
+The three distances among \(x,y,z\) are
+\(\eta,\xi,\max\{\eta,\xi\}\), making their triangle strict.
+They are equidistant from \(a\), a leaf, so adding \(a\)
+gives a forbidden four-set. Thus two leaf-interval memberships
+imply the third. The code tests collinearity because neither leaf
+can be the middle vertex of the relevant triple.
+
+\subsection{Which fixed-order instances cover all cases?}\label{sec:coverage}
+
+We give the diameter arguments explicitly, since the value \(D_0\)
+in the generator is an assumption about the input graph.
+
+First \(m\le t+1\) by the number of internal unmarked vertices.
+Suppose \(m=t+1\). Let \(P=(p_0,\ldots,p_m)\) be the avoiding
+geodesic between two marks. It uses all unmarked vertices. For
+each of the other six marks \(x\), there is an internal neighbor
+on \(P\). Otherwise \(x\) must be adjacent to every mark to see
+it, contradicting \(m\ge5\). Let \([\ell_x,r_x]\) be its
+extreme internal neighbors. Isometry of \(P\) gives
+\(r_x-\ell_x\le2\). If \(x\) is not adjacent to \(p_m\),
+an avoiding shortest path to \(p_m\) must follow the unmarked
+subpath of \(P\) after its first step. Hence
+\(d(x,p_i)=i-r_x+1\) for \(i\ge r_x\), using the resulting
+distance to \(p_m\) for the lower bound. Likewise
+\(d(x,p_i)=\ell_x-i+1\) for \(i\le\ell_x\) if \(x\) does
+not meet \(p_0\).
+
+Put \(L=\min\ell_x\), \(R=\max r_x\). If \(R-L\ge4\),
+choose \(x,y\) realizing \(L,R\), respectively.
+Then \(r_x\le\ell_y\), \(x,y\) are nonadjacent, \(x\) does not
+meet \(p_m\), and \(y\) does not meet \(p_0\). An edge \(xy\)
+or either of the last two proposed adjacencies would shorten
+\(P\). The avoiding condition forces \(d(x,y)=g+2\) where
+\(g=\ell_y-r_x\). The four distances between the two pairs
+\(\{x,p_{r_x-1}\},\{y,p_{\ell_y+1}\}\) are all \(g+2\).
+The pair-internal distances are positive and at most two.
+This is a general position quadruple. Thus \(R-L\le3\).
+If \(L\ge3\), the initial segment to \(p_L\) is pendant:
+no other mark meets an earlier internal point, and a mark
+adjacent to \(p_0\) would bring its first attachment within
+distance two. Shorten this pendant segment to a single edge.
+The two parameters relevant to a witness are preserved by
+the pendant-path argument in Section~\ref{sec:blocks}.
+Reflect at the other end. The resulting witness has marked
+endpoint path length at most \(2+(R-L)+2\le7\) and that path
+still contains all its unmarked vertices, so its order is at
+most fourteen. The certificates for \(12\le n\le14\) use
+only \(D\le t+1\) and \(m\le t+1\). Once those certificates are
+applied, the shortening contradiction establishes \(m\le t\).
+
+We next show \(D\le t\) for minimum witnesses. If \(D=t+1\),
+a diameter path \(P=(p_0,\ldots,p_D)\) with at most two marks
+has exactly two marks and contains all unmarked vertices.
+A nonmarked endpoint has an off-path marked neighbor, since
+it is not a leaf. Both endpoints cannot be marked by \(m\le t\).
+If only \(p_0\) is marked, let \(p_j\) be the internal mark.
+A marked off-path neighbor \(y\) of \(p_D\) can meet \(P\)
+only at its last three vertices. Visibility of \(p_0,y\)
+forces \(j=D-1\) and \(y\) adjacent to \(p_{D-2}\):
+the avoiding route begins through \(p_1\) and stays on the
+initial unmarked segment. Every off-path neighbor of \(p_D\)
+obeys the same rule. Hence all neighbors of \(p_D\) meet the
+unmarked \(p_{D-2}\), contradicting single-vertex minimality.
+
+If both endpoints are unmarked, choose off-path marked
+neighbors \(x,y\) of \(p_0,p_D\). They are distinct and
+nonadjacent as \(D\ge5\). The only route from \(x\) to \(y\)
+avoiding the two marks on \(P\) must use the middle of the
+three unmarked segments, because \(x\)'s attachments are in
+the first three positions and \(y\)'s are in the last three.
+Thus the marks on \(P\) are \(p_1,p_{D-1}\), and \(x,y\)
+meet \(p_2,p_{D-2}\), respectively. The pairs
+\(\{x,p_1\},\{y,p_{D-1}\}\) have all four cross distances
+\(D-2\), from the middle segment for the upper bound and
+the endpoint distance \(D\) for the lower bound. Their
+internal distances are at most two and positive, which
+again gives a forbidden four-set.
+
+The following strengthening covers the smaller \(D_0\)'s.
+Put \(q=t-D+1\). For any minimum witness,
+\[
+ D\ge2q+4\quad\Longrightarrow\quad m\ge D-q-1.
+\]
+Take a diameter path with at most two marks, endpoints \(x,y\),
+and let \(U\) be the at most \(q\) unmarked vertices off it.
+Put \(r=d(x,S)\), \(s=d(y,S)\).
+If \(r\ge2\), a nonleaf \(x\) has an off-path unmarked
+neighbor. Its component in \(G[U]\) has size \(h_x\),
+and all its attachments on the path are within \(h_x+1\)
+steps of \(x\). If \(r\ge h_x+1\) and the component has no
+off-path marked neighbor, deleting it and replacing excursions
+along the diameter path preserves the witness. The replacement
+segments have internal distance from \(x\) less than \(r\).
+It follows that \(r\le h_x+1\), with equality only when
+there is an off-path marked neighbor of the component.
+If \(r\le1\), use \(h_x=0\). Define \(h_y\) similarly.
+These components, when both selected, are different, since
+a shared one gives a path of length at most \(q+1<D\).
+Thus \(r+s\le q+2\). If \(m\le D-q-2\), the inequality
+\(D\le r+m+s\) forces equality throughout. Rechoose the
+diameter path by connecting nearest marks of the endpoints
+via an avoiding geodesic. Its only marks are the two
+chosen ones. Equality still holds in the component count, so
+the selected components exhaust the off-path unmarked
+vertices. For an endpoint with \(h_x>0\), an off-path
+marked neighbor of its component supplies a second closest mark.
+For \(h_x=0\) we have \(r=1\), and a second neighbor of \(x\)
+must be marked: any unmarked neighbor off the path lies in
+the other endpoint's component and would shorten \(D\).
+The same holds at \(y\). These two pairs of closest marks
+have their four cross distances equal to \(m\), and internal
+distances at most \(2r,2s\). Since \(r,s\le q+1<m\), this is
+a forbidden general position quadruple.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(n\)& Covered values of \(m\)& Corresponding bounds \(D_0\)\\
+\midrule
+12&5&5\\
+13&5--6&6\\
+14&5--7&7\\
+15&5--8&8\\
+16&5--8&9\\
+17&5; 6--9&8; 10\\
+18&5--6; 7--10&9; 10\\
+19&5,7; 6; 8--11&10; 9; 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+A semicolon separates groups with different bounds \(D_0\). Within a
+group a comma lists individual values of \(m\) and a dash denotes an
+inclusive range. The two right columns are matched group by group.
+The table follows in order. From order 15 onward use \(m\le t\).
+For order 17 with \(D=9\), the strengthening gives \(m\ge7\).
+For order 18 with \(D=10\), it gives \(m\ge8\). At order 19,
+diameters 11 and 10 give \(m\ge9\) and \(m\ge7\), respectively.
+A diameter bound larger than needed merely adds room to
+the encoding. The two local and thirty-two fixed-order CNFs
+are enumerated in \ttid{certificates/manifest.json}, which
+specifies the flag suffixes, full certificate identifiers,
+clause counts and SHA-256 values. The current generators
+reproduce those CNFs byte for byte. Lean 4.19.0 checks each
+DIMACS/LRAT pair with its executable LRAT checker. The corresponding
+soundness statement and the trusted computation are described in
+Section~\ref{sec:verification}.
+The graph-to-formula implications used here are the written
+arguments above. The conclusion is \(n\ge20\) for a minimum
+witness.

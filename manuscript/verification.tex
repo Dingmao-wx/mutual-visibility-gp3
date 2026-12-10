@@ -1,0 +1,158 @@
+\section{Computer-assisted verification}\label{sec:verification}
+
+\subsection{Formula generation and certificate replay}
+
+The generators use Python and PySAT 1.9.dev25 \cite{pysat}. The
+certificate-generation workflow uses CaDiCaL with
+\ttid{--lrat} \ttid{--no-binary}, which emits ASCII LRAT directly
+\cite{cadical,lrat}. The archived formulas are replayed from their
+stored CNF/LRAT pairs. Certificate replay has no solver dependency.
+The largest archived LRAT is \(867\,988\,319\) bytes
+(827.8 MiB), for \(n=17,m=6,D_0=10\). In aggregate the 34
+uncompressed LRAT files contain \(7\,366\,542\,076\) bytes and
+the 34 CNFs contain \(449\,045\,515\) bytes. The nine ZIP
+archives occupy \(2\,948\,353\,401\) bytes.
+
+\input{timings}
+
+\subsection{Independent certificate replay}
+
+We also replayed all 34 archived DIMACS/LRAT pairs with
+\ttid{cake_lpr}, whose checker core was verified in HOL4 and compiled
+through the CakeML verified compiler \cite{cakereplay}. For each case we
+compared the hash of each uncompressed input with the archive manifest
+before invoking the checker. We required a zero exit status and the
+exact verdict \ttid{s} \ttid{VERIFIED} \ttid{UNSAT}. The checker rejected
+an empty proof for the upstream example. Across all pairs, the
+checker invocations took 371.8 seconds, excluding input extraction.
+The checker was built from the pinned upstream x64 release using a
+Windows host adapter for binary I/O, memory allocation and the FFI
+calling convention. The generated checking code is unchanged. The
+adapter and the host environment remain assumptions of this replay.
+The artifact records the upstream revision, checksums, build command
+and per-instance results.
+
+\subsection{Lean checks and their scope}
+
+The driver \ttid{CheckCertificates.lean} parses the DIMACS and
+LRAT inputs and evaluates the standard library's LRAT checker
+with \ttid{lean} \ttid{--run}. Its declaration
+\ttid{acceptedCertificateIsUnsat} proves that a true checker
+result implies semantic unsatisfiability of the parsed CNF, via
+\ttid{LRAT.check_sound}. For each file, the truth of that premise
+is obtained by executing the driver. There is no separate
+kernel-produced theorem for each individual DIMACS file.
+The SAT solver and its proof-generation code are outside the
+trusted verification path. The input parsers and runtime
+execution of the checker matter for the correspondence with the
+archived bytes.
+
+The finite checks use Lean 4.19.0 \cite{lean4}. For example, the
+neighborhood tables and the cycle-square residue bases use
+\ttid{decide}, with reduction checked by the kernel. The strip,
+port, diamond and isolated-triangle tables in
+\ttid{TriangleDiskPorts.lean} use \ttid{native_decide}. For that
+version of Lean the axiom reports expose \ttid{Lean.ofReduceBool},
+so these checks also trust compiled evaluation. The order-eight
+example has both deductive graph lemmas and a compiled finite
+check for the absence of a general position quadruple.
+The arithmetic preservation of weak and strict triangles in
+Lemma~\ref{lem:height-cutoff} has a separate deductive proof in
+\ttid{HeightNormalization.lean}.
+
+An independent Python implementation recomputed all 28
+\ttid{native_decide} propositions in \ttid{TriangleDiskPorts.lean}.
+It builds integer distance matrices, tests triangles and four-sets
+directly, and checks the endpoint profiles, seed extensions and
+candidate edges without importing Lean or invoking a SAT solver.
+All results matched the Lean assertions. The artifact gives a log
+indexed by declaration, and the eight-vertex lower bound has the
+separate direct graph check described below.
+
+Appendix~\ref{app:lean} lists the checks against the corresponding
+manuscript claims. The supplement \ttid{LEAN-STATEMENTS.md} gives
+the exact declaration types. The graph-to-CNF construction and
+the reduction from arbitrary graphs to the local metric tuples
+are mathematical arguments in the manuscript. In particular the
+archive has a conditional assembly theorem, whose graph-theoretic
+hypotheses are supplied by the written proof. The global
+conclusion is a computer-assisted theorem.
+
+\subsection{Pinned positive and negative controls}
+\label{sec:positive-controls}
+
+We tested both graphs from Proposition~\ref{prop:extremal-eight}
+with their seven chosen marks. An independent breadth-first
+search verified that every marked pair has an avoiding shortest
+path and that no four-set is in general position. We then
+reused the original generators with seven marks. In the
+fixed-order formulas we set the ordinary diameter bound to two
+and turned off the extra witness-only flags, including
+minimality, the distinguished long path, and degree and leaf
+pruning. We pinned all adjacency variables, using the ordering
+required by the generators, and checked the returned assignment
+against every clause. The control solver is PySAT's CaDiCaL 1.9.5
+backend. In the local test we pinned the marked
+distances and the distances involving the internal labels of
+each active route. Each such internal label represents the
+single unmarked vertex in the graph.
+
+The negative control is \(K_8\) with one edge deleted within
+the seven marks. It has the same diameter and the seven marks
+still form a mutually visible set by the independent pair checks.
+It contains a general position four-set.
+The formulas therefore must reject its pinned data.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Encoding & Clauses before pins & \(K_{2,3,3}\) & \(K_{2,3,3}-e\) & Negative control\\
+\midrule
+Fixed order, walks & \(2\,288\)& SAT & SAT & UNSAT\\
+Fixed order, metric & \(3\,387\)& SAT & SAT & UNSAT\\
+Local, \(m\le3\) & \(72\,836\)& SAT & SAT & UNSAT\\
+Local, \(m=2\) & \(9\,665\)& SAT & SAT & UNSAT\\
+\bottomrule
+\end{tabular}
+\caption{Pinned controls on graphs of order eight with seven marks.
+Both fixed-order tests use \(D_0=2\).}
+\label{tab:controls}
+\end{table}
+
+These controls test the common encoding on known graphs. The
+written assignment and pruning arguments in Section~\ref{sec:finite}
+justify the additional witness constraints for the certified
+eight-mark formulas.
+
+\subsection{Differential tests at larger distance bounds}
+
+We additionally pinned 76 connected test graphs of orders 6 to 11,
+including cycle controls and graphs sampled from a fixed pseudorandom
+seed. The graph diameters range from 3 to 7. For each graph and each
+of the two fixed-order encodings, we used the true diameter and one
+less as bounds. A breadth-first search oracle checks connectivity,
+shortest-path avoidance for the marks, and all four-vertex general
+position tests. The 304 pinned comparisons all agreed with the oracle,
+including 24 SAT and 280 UNSAT results.
+
+There were 22 further targeted comparisons, with both encodings.
+They exercised the designated path, lexicographic relabeling,
+single-vertex minimality, off-path bypasses, the degree and local
+general-position clauses, leaf supports, and the three-leaf interval
+clauses. In particular the last fixture is a diameter-four graph with
+three marked leaves and a fourth mark, so the interval guard is active.
+Among the negative cases are a redundant unmarked tail, a bridge that
+lacks an off-path bypass, a violated degree bound, and a degree-two
+leaf support. These are diagnostics of the individual clause families
+using smaller marked sets. The arguments in Section~\ref{sec:finite}
+establish the implications for arbitrary eight-mark witnesses.
+
+\paragraph{Availability.}
+The accompanying artifact includes the Python generators, Lean sources,
+replay instructions, exact formula manifest, control logs, and certificate
+archives. The manifest binds each pair to its uncompressed SHA-256
+values. The timing measurements use the original archived CNFs, and
+both checkers replay the archived LRATs. The artifact index identifies
+the revision and the nine archives by checksum. A permanent deposit
+can be identified by the same version and checksums after acceptance.

@@ -1,0 +1,106 @@
+\section{Extremal graphs of minimum order and larger examples}\label{sec:extremal-eight}
+
+\begin{proposition}\label{prop:extremal-eight}
+Up to isomorphism, the eight-vertex graphs with \(\gp(G)\le3\)
+and \(\mu(G)\ge7\) are \(K_{2,3,3}\) and the graph obtained
+from it by deleting one edge between the two parts of size three.
+Both have \(\gp(G)=3\) and \(\mu(G)=7\).
+\end{proposition}
+
+\begin{proof}
+Let \(S\) be a visible seven-set and write \(u\) for the
+unmarked vertex. Every nonadjacent pair in \(S\) must have \(u\)
+as a common neighbor, since a geodesic avoiding the other
+marks has at most one internal vertex. In particular every
+nonneighbor of \(u\) in \(S\) is universal in \(G[S]\).
+The graph has diameter two: every pair in \(S\) has distance at
+most two, and a nonneighbor of \(u\) reaches \(u\) through any
+neighbor of \(u\), which exists by connectedness.
+
+There is at most one nonneighbor of \(u\). If there were two,
+they would form a four-clique with the endpoints of any edge
+among the five remaining vertices of \(S\). Those five vertices
+must therefore be independent, giving a general position
+four-set at diameter two. It follows that the neighborhood
+\(H=G[N(u)]\) has six or seven vertices. It is triangle-free,
+since a triangle in \(H\) gives a four-clique with \(u\).
+No four vertices of \(H\) induce a subgraph of maximum degree
+at most one: that subgraph would be a disjoint union of cliques,
+and hence a general position four-set in \(G\).
+
+These two properties force \(H\) to be bipartite. A shortest odd
+cycle in \(H\) would be induced. If its length is at least seven,
+its vertices in positions \(0,1,3,5\) induce just one edge.
+For a five-cycle, pick a vertex \(x\) of \(H\) off that cycle.
+Its cycle neighbors form an independent set and number at most
+two. If they number at most one, four cycle nonneighbors of \(x\)
+induce a \(P_4\), which contains three vertices spanning just one
+edge. If the two neighbors are in positions 0 and 2 after
+relabeling, the nonneighbors in positions 1, 3 and 4 span just one
+edge. In either case those three vertices with \(x\) give the
+forbidden induced four-vertex subgraph.
+
+Each part of \(H\) has at most three vertices, so \(H\) has two
+parts of size three. Two missing cross edges with a common
+endpoint would leave at most one edge on that endpoint and the
+opposite part. Two disjoint missing cross edges would leave
+maximum degree at most one on their four endpoints. Hence
+\(H=K_{3,3}\) or \(K_{3,3}-e\). The unique nonneighbor of \(u\)
+is adjacent to all of \(H\), which gives the two stated graphs.
+
+Conversely, in either graph the induced graph on any four vertices
+of \(H\) has maximum degree at least two and is triangle-free,
+so it contains an induced three-vertex path. A four-set with
+exactly one vertex of the two-vertex part also contains an induced
+three-vertex path, using that vertex and two nonadjacent vertices
+of the triangle-free \(H\). If the four-set has both vertices of
+the two-vertex part, either remaining vertex forms an induced
+three-vertex path with them. Thus no four-set is in general
+position. An independent part of size three is in general
+position, and omitting either vertex in the two-vertex part
+gives seven visible vertices. All eight cannot be marked
+together since there is a nonadjacent pair.
+\end{proof}
+
+The common structure at order eight is especially simple: either
+vertex in the part of size two can serve as the sole unmarked
+intermediary. For larger orders the same argument does not force
+a single intermediary. The path covers in
+Sections~\ref{sec:disks}--\ref{sec:single} explain why seven is a
+natural bound in the reduced witness cases. In the last case three
+unique geodesics can supply at most two marks each, and a separate
+pendant path can supply at most one mark when other paths are
+marked. The exceptional small graphs and the case reductions
+still require the finite and structural arguments above.
+The report of Erskine's search in \cite[Section 6.2]{mobile}
+gives the attained values and cites a personal communication.
+It does not identify the graphs by adjacency lists. The
+classification here applies to any of those examples of order
+eight if their order and parameters are confirmed.
+
+\paragraph{Two examples on nine vertices.}
+Let \(A=\{a_0,a_1,a_2\}\), \(B=\{b_0,b_1,b_2\}\) and
+\(C=\{c_0,c_1,c_2\}\) be the parts of \(K_{3,3,3}\). Both this
+graph and the graph obtained by deleting \(a_1b_0,a_2c_0\)
+have diameter two. Two vertices in one part have a common neighbor
+in another part, as at most two edges were deleted. The two ends
+of either deleted edge have a common neighbor in the third part.
+
+In both graphs, every four vertices contain an induced three-vertex
+path. If the four vertices meet just two parts, a split of sizes
+\(3,1\) leaves at least two of the three edges at the singleton and
+a split of sizes \(2,2\) leaves at least three of the four cross
+edges. For a split of sizes \(2,1,1\), either a singleton is adjacent
+to both vertices in the doubled part, or both deleted edges occur
+on the four vertices. In the latter case the induced graph is a
+four-vertex path. Thus \(\gp=3\), with equality witnessed by any
+part of size three.
+
+Mark \(\{a_0\}\cup B\cup C\). In the graph with two deletions,
+\(a_2\) supplies all the internal vertices needed for pairs in \(B\)
+and \(a_1\) does so for pairs in \(C\). Neither alone serves all
+those pairs. In \(K_{3,3,3}\) either suffices. No eight-set is
+mutually visible: it has just one unmarked vertex, and the two
+marked vertices in that vertex's part cannot use it as a common
+neighbor. Both examples therefore attain \(\mu=7\). A single
+unmarked intermediary need not suffice beyond order eight.

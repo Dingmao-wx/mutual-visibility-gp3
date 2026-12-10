@@ -65,6 +65,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pysat-dir", type=Path, help="optional path to a local python-sat installation")
     parser.add_argument("--group", help="optional manifest archive stem, for example order-18")
+    parser.add_argument("--stem", help="regenerate just this manifest stem")
+    parser.add_argument("--output", type=Path, help="optional directory for verified DIMACS files")
     args = parser.parse_args()
     if args.pysat_dir:
         sys.path.insert(0, str(args.pysat_dir.resolve()))
@@ -73,6 +75,12 @@ def main():
         records = [record for record in records if record["archive"] == args.group + ".zip"]
         if not records:
             parser.error(f"Unknown archive group: {args.group}")
+    if args.stem:
+        records = [record for record in records if record["stem"] == args.stem]
+        if not records:
+            parser.error(f"No selected record has stem: {args.stem}")
+    if args.output:
+        args.output.mkdir(parents=True, exist_ok=True)
     for record in records:
         stem = record["stem"]
         ref = record["files"][stem + ".cnf"]["sha256"]
@@ -83,6 +91,9 @@ def main():
         actual_count = len(formula.clauses)
         if digest != ref or actual_count != record["clauses"]:
             raise ValueError((stem, digest, ref, actual_count, record["clauses"]))
+        if args.output:
+            with (args.output / f"{stem}.cnf").open("w", encoding="ascii", newline="\n") as target:
+                formula.to_fp(target)
         settings = {
             None: "no leaf clauses",
             False: "leaf clauses without interval implications",

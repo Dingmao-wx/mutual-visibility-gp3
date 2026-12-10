@@ -1,0 +1,730 @@
+\section{Bounding the length of a triangle component}
+\label{sec:long}
+
+We separate the two ends of a path-square strip when there is no
+external connection. Otherwise a finite check of the connection
+midpoint bounds the length of the strip.
+
+\begin{proposition}\label{prop:long}
+A minimum witness contains no triangle component of order at least seven.
+\end{proposition}
+
+Let \(x_0,\ldots,x_{j-1}\) be a consecutive initial strip of a
+path-square triangle component. We will use \(j=7,8\). All
+points except \(x_0,x_1,x_{j-2},x_{j-1}\) already have degree
+four in the strip. Call these four vertices ports \(0,1,2,3\)
+in that order, and let \(G_0\) be obtained by deleting the
+other strip vertices. Additional edges between strip points
+can only have ports as both endpoints.
+
+\stripfigure
+
+\subsection{A separated strip}
+
+First suppose there is no path in \(G_0\) linking the two port
+pairs. Use \(A=\{x_2,x_3,x_4\}\) as anchor. Deleting \(A\)
+separates its two sides, since the core adds no
+edges between them and all exterior attachments are via
+the port pairs. The two sides have respective closest-angle
+types \(\{a\},\{a,b\}\) and \(\{c\},\{b,c\}\), where
+\((a,b,c)=(x_2,x_3,x_4)\). Indeed the distances from the
+left ports, in anchor order, are \((1,2,2)\) and
+\((1,1,2)\), and taking the minimum via left ports preserves
+this pattern up to addition of the height. The strip points
+to the right have the reflected pattern, as do points
+reaching the strip through the right ports.
+
+Here is the visibility count for these two sides.
+For a mark \(z\) outside the left side write \(F(t)=d(z,t)\)
+for \(t\in A\). A left point \(x\) of height \(h\) and
+type \(U\) has distance
+\[
+ d(x,z)=h+\min_{t\in U}F(t).
+\]
+All paths meet \(A\), and a nonnearest corner costs
+one extra step, so it cannot improve the displayed value.
+If \(F(a)\le F(b)\), a route from a left singleton point
+to \(z\) has to stay on the singleton path while descending.
+A flat or upward step cannot decrease this distance, and a
+downward step into the double type violates inclusion of
+closest sets. Thus the singleton path has at most one mark.
+If \(F(b)<F(a)\), the difference is one, and a
+shortest route from the double path stays on it while
+descending. A step to the singleton would increase its
+offset by one and cannot decrease the whole distance.
+Then the double path has at most one mark.
+The same alternatives hold on the right.
+
+If both sides carry marks, each contributes at most three.
+A mark in each of the two right types applies both alternatives
+to the left, so the sides cannot both contribute three.
+If one side contributes three, its two adjacent anchor
+corners cannot both be marked, since they would also
+apply the two alternatives to that side. Hence the split
+is at most \(3+2+2\) or \(2+2+3\). When only one side
+carries marks its two paths and the three corners already
+give at most seven.
+
+\subsection{A strip with a connection outside its interior}
+
+Let \(M\ge1\) be the shortest distance in \(G_0\) between
+the two port pairs. Write \(C\) for the four cross-port
+distances in the order \(02,03,12,13\), and \(Q\) for
+the four distances from a midpoint \(w\) of a shortest
+connection, chosen at distance \(\lfloor M/2\rfloor\)
+from the left pair. The entries of \(C\) range from
+\(M\) to \(M+2\), one equals \(M\), and neighbors in
+its two-by-two arrangement differ by at most one.
+The minimum of each half of \(Q\) is
+\(\lfloor M/2\rfloor,\lceil M/2\rceil\), respectively,
+and the other entry in that half differs by at most one.
+All these properties follow from the single edge
+joining the two ports on either side and the choice of
+a shortest connection. In addition for all port pairs
+\(i,j\) the triangle inequalities require
+\[
+ |Q_i-Q_j|\le d_{G_0}(i,j)\le Q_i+Q_j.
+\]
+
+To compute the full distances on the strip and \(w\),
+initialize the strip distances to
+\(\lceil|i-j|/2\rceil\), additionally taking the minimum
+with \(d_{G_0}\) on port pairs. Initialize the distances
+from \(w\) to the ports by \(Q\), to the interior by
+infinity, and perform min-plus closure through the four
+ports. A true geodesic decomposes into strip and
+\(G_0\) segments meeting at ports. Conversely any
+candidate segment in this calculation is realizable
+as a walk in the graph. This gives the exact distances.
+If \(w\) is itself a port, its duplicated label has
+distance zero from that port and cannot contribute two
+vertices to a strict four-set.
+
+The finite test in \ttid{TriangleDiskPorts.lean} implements
+these loops with \(1\le M\le9\) and tests all
+four-sets in the resulting matrix. This covers larger
+\(M\) as follows. Subtract an even integer \(2s\) to bring
+\(M\) to \(M_0=8\) or \(9\), subtract \(2s\) from the
+cross distances \(C\) and \(s\) from each entry of \(Q\).
+The row ranges and the compatibility inequalities are
+preserved. For cross pairs, the upper inequality has
+\(2s\) subtracted on both sides and the lower inequality
+holds after subtraction since the difference of two
+midpoint coordinates is at most two. For within-side
+pairs, the reduced sum is still at least eight.
+Neither value of a cross distance at the two scales
+can shorten strip distances, since the bare strip
+diameter is at most four. Distances from \(w\) to a
+strip vertex are the minima over the four expressions
+\(Q_i+d_{\rm strip}(i,x)\), and so change by exactly \(s\).
+A strict triangle found in the lowered matrix stays
+strict when this common addition is reversed. The
+constant 100 used for infinity in the bounded matrix
+exceeds every actual entry needed after reduction.
+
+If the triangle component has at least eight vertices,
+take its first eight. The separated-strip case is
+impossible in a witness. In the connected case the
+theorem \ttid{eight_midpoints} finds a general position
+four-set for every compatible choice of \(C,Q\).
+Consequently each component has at most seven vertices.
+
+For exactly seven vertices, \ttid{seven_midpoints}
+only leaves
+\[
+ C=(1,2,2,1),\qquad(1,2,2,3),\qquad(3,2,2,1),
+\]
+or two entries equal to one in the same row or column.
+The latter gives an extra triangle through the edge
+between a pair of ports, contradicting this exact
+triangle component. The third remaining matrix is the
+reflection of the second. A neighbor \(z\) of the strip
+lying outside it has four \(G_0\) distances to the
+ports in \([1,4]\) and at least one of them is one.
+It cannot meet a port already at degree four and
+cannot simultaneously meet two adjacent ports.
+For \(C=(1,2,2,1)\) the port degrees are
+\(3,4,4,3\), and \ttid{seven_double_edge_neighbors}
+allows no such point. The order would then be seven.
+With \(C=(1,2,2,3)\) the port degrees are
+\(3,3,4,2\), and \ttid{seven_single_edge_neighbors}
+leaves only \((2,1,3,4)\) and \((3,4,2,1)\) for \(z\).
+It can meet only port 1 or port 3 and cannot meet both.
+
+Suppose an exterior component meets both of these ports.
+In that component with the two ports added,
+take a shortest connection and its midpoint \(z\).
+The distances \(i,j\) to the two ports are positive
+and differ by at most one. The first entrance to a
+port, and the given port matrix \(C\), show that
+\(z\)'s \(G_0\) distances to the four ports are
+\[
+ \big(\min(i+1,j+2),\,\min(i,j+3),\,
+       \min(i+2,j+1),\,\min(i+3,j)\big)
+       =(i+1,i,j+1,j).
+\]
+Reduce \(i,j\) by their minimum minus one. The remaining
+possibilities \((1,1),(1,2),(2,1)\) are exactly the
+three inputs of \ttid{seven_external_bridge}. Each
+gives a strict four-set after the port closure.
+Increasing \(i,j\) back adds a common amount to all
+distances from \(z\) to the strip. Thus each component
+attaches at a single port. The unique nontrivial block
+then has seven vertices, and the block reduction gives
+\(n\le7+3=10\), a contradiction. We are left with
+components of order at most six.
+
+\section{Components of order six, five and four}
+\label{sec:short}
+
+We treat the six-, five- and four-vertex cores by their allowable
+exterior rows and port connections. The common lowering argument
+reduces the row tests to bounded heights.
+
+\begin{proposition}\label{prop:short}
+A minimum witness contains no triangle component of order four, five
+or six.
+\end{proposition}
+
+\subsection{How the local profile checks cover all heights}
+\label{sec:profile-rule}
+
+Here and in Section~\ref{sec:single}, a core vertex set
+\(B\) is assigned its actual graph distances. For an
+exterior point of height \(h=d(x,B)\) put
+\(p_i=d(x,i)-h\). Then \(p_i\) is in
+\([0,\operatorname{diam}_G(B)]\), where the diameter
+uses ambient distances. At least one coordinate is zero.
+Whenever only a subset \(J\) of the core vertices has
+exterior neighbors, the row is determined by
+\(p_i=\min_{j\in J}(p_j+d(j,i))\).
+A geodesic first enters \(B\) at a vertex of \(J\);
+the reverse inequality is the triangle inequality.
+If \(h=1\), the zero coordinates cannot include two
+adjacent core vertices in the same triangle component,
+since their new triangle would join it.
+
+The fixed \emph{seed} for a check is the core with any specified
+height-one neighbors. Distances within it are actual ambient
+distances. The checks enumerate candidate seed distances in
+their specified ranges and keep those satisfying triangle
+inequalities and the four-point condition. For a further
+exterior point, its core row gives its core distances
+\(h+p_i\). For a seed vertex \(u\) attached at \(j\),
+its distance to \(x\) lies in the three-value interval
+\([h+p_j-1,h+p_j+1]\). If classified on the same
+unique path as \(x\), the value equals the appropriate
+height difference given by the anchor lemma. For example,
+at a seed of core height one on the same path that value
+is \(h-1\). In a check comparing two anchor types
+the same requirement is applied with the respective
+anchor heights. Keep each extension only if it
+satisfies the relevant metric and four-point tests
+on the known labels. Every true configuration satisfies
+these requirements, which suffices for a negative check.
+
+For a tested pair of exterior points at heights \(h,k\)
+with \(h\le k\le h+1\) and specified distance one or two,
+the tests also use their triangles with seed vertices.
+For instance, compatibility with an edge requires that
+the two distances to each seed differ by at most one.
+If two seed vertices are equidistant from the two new
+endpoints, and form strict triangles with each endpoint,
+they forbid an edge between the new endpoints: their
+remaining two triangles are automatically strict.
+The stronger diamond test checks all six distances
+on every selected four-set directly.
+
+\begin{lemma}\label{lem:height-cutoff}
+In a one-row test against a core of diameter at most three, heights
+one and two suffice. In a test with at most two new points against a
+seed of diameter at most four, suppose that the new heights are at
+least two. If there are two points, suppose their height difference
+is zero or one and their specified separation is one or two.
+The tests used here are covered by the lowest height
+\(2,3,4\) and the unchanged height difference. Tests for an edge
+from an entry of height one use height two separately.
+\end{lemma}
+
+\begin{proof}
+In the core-only test, keep the row \(p\) and replace \(h\ge2\)
+by two. In a seed test, keep all seed distances and each row
+fixed. If the least new height is \(H>4\), put \(s=H-4\),
+replace each new height \(h\) by \(h-s\), and replace every
+distance from a new vertex to a seed vertex by that distance
+minus \(s\). Keep the mutual distance of the two new vertices
+fixed. Thus when their heights differ by one, the reduced pair
+can have heights \(4,5\), which is the loop at lowest height
+four and gap one.
+
+\emph{Coordinates and differences.} Core distances \(h+p_i\)
+become \((h-s)+p_i\), so the closest set, port minima and
+row membership are unchanged. A candidate \(h+p_i+e\) for
+an entry at port \(i\), with \(e\in\{-1,0,1\}\), maps to the
+same candidate offset. Any mixed-side equality of the form
+\(d(x,u)=h-1\) maps to the corresponding equality at \(h-s\).
+The diamond tests also use same-type distances given by
+\(|h+p_i-d(u,i)|\), where \(u\) is an entry and \(i\) is a common
+closest corner. During a nontrivial lowering
+\(h-s+p_i\ge4\ge d(u,i)\), so the absolute value retains the
+same sign and also decreases by \(s\). Differences of two
+mixed sides are unchanged, whether the sides share the same
+new vertex or the same seed vertex. This preserves their
+absolute differences, equal-distance predicates, and the
+edge constraint that a difference is at most one.
+
+\emph{Sums and triangle predicates.} Every triple involving
+new points has two mixed sides \(a,b\) and a fixed side \(c\).
+The weak metric condition is \(|a-b|\le c\le a+b\) and the
+strict condition is \(|a-b|<c<a+b\). In the lowered core-only
+test, the mixed sides are at least two, so their sum exceeds the
+fixed side \(c\le3\). In the lowered seed test, each mixed
+side is at least three, since new heights are at least four
+and every entry is one step from the core. Thus the sum is at
+least six. This exceeds \(c\), which is at most four for a
+seed pair and at most two for a new pair. Before lowering the
+sum was at least as large. Hence each comparison with the sum
+is strict both times. Comparisons with the difference are
+identical. Every metric test, tight-triangle test and
+strict-triangle test therefore has the same truth value.
+Tests on four vertices are conjunctions or disjunctions of these
+triangle tests and equal-distance tests. Triangles internal to
+the seed are unchanged.
+
+\emph{Boundary tests.} Height-one clauses are kept at height one.
+An edge to an entry at height one from a point of height at least
+two forces new height exactly two, so no translated mixed distance
+is compared to one in this case. The special isolated-triangle
+test at height two is a separate check and uses a direct
+argument at height at least three. Where the code only compares
+differences between core rows across a candidate edge, it
+substitutes the three possible height differences \(-1,0,1\)
+directly.
+
+Each real extension thus supplies a tuple examined by the stated
+loop. The lowering concerns distances on the selected labels.
+The proof only needs the existence of an admissible tuple in
+the finite test for every real extension.
+\end{proof}
+
+\subsection{Exactly six component vertices}
+
+Write the core as \(0,\ldots,5\). The two middle
+vertices \(2,3\) are full, so only \(0,1,4,5\) have
+exterior edges. The only possible additional core
+edge is \(05\): other nonedges have a common core
+neighbor and would give an additional component
+triangle. Thus the only variable core distance
+is \(\delta=d(0,5)\in\{1,2,3\}\).
+The \ttid{SixVertices.profiles} enumeration in
+\ttid{TriangleDiskPorts.lean} takes the four port
+coordinates in \([0,3]\), requires a zero and
+evaluates the minimum formula of
+Section~\ref{sec:profile-rule}. It tests the sum
+inequalities, forbids simultaneous attachment to
+adjacent vertices and checks the strict four-sets
+with three core vertices. Differences need not
+be imposed separately for this finite exclusion:
+the true input satisfies them regardless.
+Heights one and two suffice by the core translation.
+
+If \(\delta=2\), \ttid{distance_two_neighbors}
+excludes every height-one point. The core of
+order six would be the whole graph. If \(\delta=1\),
+\ttid{chord_ears_have_no_external_neighbor}
+leaves only shoulders \(1,4\) as attachments.
+For an exterior point with distances \(i,j\) to
+them, \(|i-j|\le2\).
+The minimum formula for \(|i-j|=1\) gives
+\((1,0,1,1,1,2)\) or its reverse, both rejected
+by \ttid{chord_unequal_by_one}.
+For \(i\le j\), the remaining cases give
+\((1,0,1,1,0,1)\) and \((1,0,1,1,2,2)\).
+These belong to the singleton path of corner 1
+of anchor \(1,2,3\). The reflected path at 4
+covers the case \(j\le i\).
+Eight marks would require four on the union
+of these two paths, which include their shoulder
+roots, and all four other core vertices marked.
+Some mark \(z\) is on only one path, say the
+one from 1. Then \(d(z,4)=d(z,1)+2\).
+A shortest path to the marked vertex 5 must
+pass through 1 as its first core point.
+The two-step continuation from 1 to 5
+uses 0 or 3, since the ears have no exterior
+neighbors. Both are marked, a contradiction.
+
+For \(\delta=3\), the check
+\ttid{SixVertices.strip_profiles} leaves the
+following rows, with reflection reversing
+the coordinates:
+\[
+\begin{array}{ll}
+ E_L &(0,1,1,2,2,3),\\
+ L   &(s,0,1,1,2,t)\quad (s=0,1;\ t=1,2),\\
+ T   &(1,0,1,1,0,1),\\
+ R,E_R&\text{reflections of }L,E_L.
+\end{array}
+\]
+At anchor \(1,2,3\) the four paths are
+\(E_L\cup\{0\}\), \(L\cup T\cup\{1\}\),
+\(R\cup\{4\}\) and \(E_R\cup\{3,5\}\).
+The first and third are double-angle paths.
+The vertex 2 can be appended to either: to
+reach a point of the particular double type
+from 2, the first exterior step must go to
+the corresponding ear or shoulder, since
+there is no other exterior neighbor of 2
+relative to this anchor with admissible type.
+This gives a unique shortest path.
+Every resulting four-path partition must have
+two marks on each path. Comparing the two
+partitions shows 2 is unmarked, and reflection
+shows 3 unmarked. Compare the left shoulder
+path at the two anchors. It is respectively
+\(L\cup T\cup\{1\}\) and \(L\cup\{1\}\), and
+each has two marks. Hence \(T\) has none.
+
+Let \(p,q\) be the marks of \(L\cup\{1\}\)
+in ascending order, and \(y,z\) those of
+\(E_R\cup\{5\}\) in ascending order.
+The check \ttid{SixVertices.no_direct_join}
+uses the three permissible height differences
+and excludes all edges from \(E_L\cup L\)
+to \(E_R\cup R\). The row and core data
+also exclude edges from 0 to the right
+side and from 4 or 5 to the left side.
+By the distances to 1 and 4, an \(L\)--\(T\)
+edge always ascends from \(L\) to \(T\), so
+the points of \(T\) are a final segment of
+the left shoulder path. Any \(p,z\) geodesic
+meeting \(T\) therefore meets \(q\).
+Otherwise it must meet the anchor triangle.
+The first anchor corner from the left can
+only be 1 or 2; it cannot be 2 since
+\(d(p,2)=d(p,1)+1\) and \(d(1,z)=d(2,z)\).
+From 1 a route to the right avoiding \(T\)
+must next pass through 2 or 3, and again
+2 gives a strictly longer route. The unique
+continuation from 3 follows the right ear
+single-angle path through \(y\).
+This contradicts visibility of \(p,z\).
+\subsection{Exactly five component vertices}\label{sec:five}
+
+If two triangles meet in just one vertex, their union gives a
+vertex adjacent to all other component vertices. Otherwise every
+two distinct triangles share an edge, since they cannot be
+disjoint on five vertices. A triangle containing the fifth
+vertex then meets each of two adjacent triangles in an edge
+and contains their common edge. This again gives a universal
+vertex of the five-point core. Every edge inside the core belongs
+to one of its triangles, since it forms a triangle with that
+universal vertex if it is not incident with it.
+The four other vertices induce a triangle-free graph with
+no isolated vertex. It is \(P_4,C_4,K_{1,3}\) or \(2K_2\).
+The last configuration is a general position four-set.
+The cores are therefore \(P_5^2\), a square wheel or a
+three-page book. At any component vertex, exterior neighbors
+are isolated in its neighborhood. Two such neighbors together
+with two interior neighbors would be in general position.
+Thus every core vertex has at most one exterior neighbor.
+
+\coresfigure
+
+\paragraph{The path square.}
+Number the core \(0,\ldots,4\).
+The center 2 has no exterior neighbor: among the four
+vertices of its internal \(P_4\) neighborhood there are
+three inducing at most one edge. These and an exterior
+neighbor would be in general position. The two ear
+vertices 0 and 4 both have an exterior neighbor by the
+degree-two anchor exclusion. If a shoulder, 1 or 3,
+had no exterior neighbor, the corresponding singleton
+path at anchor \(1,2,3\) would be empty. The shared type
+\(\{1,3\}\) could not begin at height one, because the
+component would expand, nor at greater height, because
+it needs both singleton predecessors. The singleton type
+\(\{2\}\) is empty as well. There would be at most three
+positive paths, contradicting the anchor count. All
+four ports therefore have one exterior neighbor each.
+
+All core distances are the bare \(P_5^2\) distances:
+every additional internal edge would give an extra
+triangle. The four-port row enumeration
+\ttid{FiveVertices.strip_profiles} gives the eleven
+rows of \ttid{FiveVertices.rows}. We first prove the
+four exterior neighbors are distinct. Sharing a
+neighbor between adjacent ports expands the component.
+Sharing between the two ears is forbidden by the
+row table. Suppose an exterior vertex \(w\) meets
+ear 0 and shoulder 3. It lies at the start of the
+singleton class \(\{3\}\) of anchor \(1,2,3\). Along this
+entire class, the exterior distance to 3 is the same
+as that to 0, since the unique path towards 3
+passes through \(w\) and can instead stop at 0 at
+the same length. The row table thus forces row
+\((0,1,1,0,1)\) throughout this class.
+A shared double class \(\{1,3\}\) could start only
+above height one, and would need a predecessor of
+type \(\{3\}\). Its row \((1,0,1,0,1)\) makes its
+distance to 0 exceed that predecessor's by two.
+So this class is absent. The remaining four
+paths cover the whole graph after adjoining 2 to
+the double path that starts at ear 4, since this is
+the only first step from 2 that preserves that
+double type. Each of the four paths must contain
+two marks. In particular the double path starting
+at 0 has two marks, and the singleton path from 3
+has an exterior mark. At the alternative anchor
+\(0,1,2\), the exterior points of both paths have
+type \(\{0\}\), by the row table, and the new path
+includes 0. It contains at least three marks.
+Reflection rules out a shared neighbor of 1 and 4.
+This proves distinctness and geodesic convexity of
+the core, since every core pair is at distance at
+most two.
+
+Call the exterior neighbors of \(0,1,3,4\) respectively
+\(u,p,q,v\). For anchor \(1,2,3\), write \(L,R\)
+for the double ear paths including 0 and 4,
+\(P,Q\) for the singleton shoulder paths including
+1 and 3, and \(T\) for the shared double path.
+The remaining point is 2. The seed check
+\ttid{FiveVertices.port_neighbors} determines the
+nine-point matrices as follows. It takes ear rows
+\(2,3\) for \(u\) and \(7,10\) for \(v\) from the
+zero-indexed row table, and rows 6 and 9 for \(p,q\).
+The six unknown distances among \(u,p,q,v\) are
+in \([1,4]\), by a route through two ports.
+The code retains just the matrices satisfying
+the metric and four-set requirements. Every
+remaining seed has
+\[
+ d(u,p)=d(v,q)=3,\qquad
+ d(u,q)=d(v,p)=4,\qquad d(p,q)=1.
+\]
+In the order of the two ear rows, the possibilities
+for \(d(u,v)\) are
+\[
+ (2,7):1,3;\quad (2,10):2,3;\quad
+ (3,7):2,3;\quad (3,10):2,3,4 .
+\]
+The extension check
+\ttid{FiveVertices.port_extension_restrictions}
+excludes rows 1 and 5 (the opposite-ear shared
+entry patterns) in higher layers as well, and
+restricts row 4 (the shared class \(T\)) to
+\((3,10)\) with \(d(u,v)=4\).
+It sets the same-path seed distance to \(h-1\),
+since the anchor-height offsets cancel for two
+points on a given path.
+
+We claim that among exterior points, \(L\cup R\)
+has no edge to \(P\cup Q\cup T\).
+Between two height-one points this follows from the
+seed distances. An edge from height one to
+height two is excluded by
+\ttid{no_ear_shoulder_edge_at_first_layer}, which
+tests the candidate distances to each height-one
+seed in the other group. For two higher points,
+\ttid{no_ear_shoulder_edge_at_higher_layers}
+enforces coordinate differences at most one
+and rejects an edge if two seeds are equidistant
+to its endpoints and each forms a strict triangle
+with them separately as in Section~\ref{sec:profile-rule}.
+The common lowering of the heights proves that
+these tests exclude such edges at all heights.
+
+A vertex \(x\in P\) at core height \(j\) has
+\(d(x,1)=j\) and \(d(x,3)=j+1\), also true at \(x=1\)
+with \(j=0\). The separation forces paths from
+its exterior part to the ears to enter at a shoulder.
+In particular \(d(x,0)=j+1\): the route through 1
+attains this, whereas the route through 3 costs
+at least \(j+3\). For \(y\in L\) of height \(i\)
+(including \(i=0\) for 0), the rows give
+\[
+ d(y,0)=i,\quad d(y,4)\ge i+1,\quad
+ d(y,1)=i+1,\quad d(y,3)=i+2.
+\]
+Every \(x,y\) geodesic first reaches shoulder 1,
+since going via 3 is strictly longer. From 1 to
+\(y\) it must use ear 0, since entering the ear
+paths through 4 is also strictly longer.
+Thus the geodesic consists of the two unique
+prefixes and edge \(10\). If both paths contain
+marks, neither may contain two, since the nearer
+mark would block the farther one. A single
+marked path has capacity two in any case.
+So \(P\cup L\) and \(Q\cup R\) contribute at
+most two each, \(T\) at most two and 2 at most
+one.
+
+\paragraph{The book and the wheel.}
+Both spine vertices of the book have no exterior
+neighbor. Any such neighbor together with the
+three page tips forms four independent neighbors.
+Every exterior point therefore has equal distances
+to the two spines, both at least two.
+The equal-distance comparison forces two exterior
+vertices to have distance the height difference
+or sum. As before this gives disjoint monotone
+paths starting at height two and unique geodesics.
+Each page tip can meet at most one of these paths,
+and each path can be extended at a distinct
+page tip. If \(r\le2\) paths occur, the mark
+count is at most \(2r+5-r\le7\).
+With three paths each meets exactly one page
+tip. Eight marks would require two on each and
+both spines. The higher mark on any path
+cannot see a spine while avoiding the lower.
+
+For the square wheel the rim vertices have one
+available exterior edge each. With no exterior
+neighbor of the hub, the analysis in
+Section~\ref{sec:square-wheel} applies, since
+it used only these capacities and the absence
+of exterior edges at the hub. With such a
+neighbor, it is the only one. In the six-point
+closed neighborhood of the hub consisting of
+the wheel and this isolated neighbor, a vertex
+meeting a rim vertex from outside has height
+two and cannot meet consecutive rim vertices.
+The certificate \ttid{squareWheelWithExtraNoRimNeighbor}
+applies the second-layer offset test to precisely
+these requirements and forbids any rim neighbor.
+The exterior branch at the hub is then a path
+by Section~\ref{sec:blocks}: the branch containing
+the rim is already a non-path branch. The exterior
+path extended by the hub contributes at most two
+marks, or at most one when a rim vertex is marked.
+The total is less than eight. This finishes the
+five-vertex case at arbitrary order.
+
+\subsection{Exactly four component vertices}
+
+The core is a diamond, with ears 0 and 3 nonadjacent
+and shared-edge endpoints 1 and 2.
+Every core vertex has at most one exterior neighbor,
+since two exterior neighbors and two interior
+neighbors would be in general position. Both ears
+must have exterior neighbors by the degree-two
+anchor exclusion. If neither shared-edge endpoint
+has an exterior neighbor, at anchor \(0,1,2\)
+the types \(\{1\},\{2\}\) are absent and
+\(\{0,1\},\{0,2\}\) cannot start at any layer.
+Only \(\{0\},\{1,2\}\) remain and have capacity
+four, plus the three anchor vertices.
+
+The local row check \ttid{Diamond.local_profiles}
+uses core diameter two and all four normalized
+coordinates in \(\{0,1,2\}\), with the height-one
+attachment condition and the metric tests in
+Section~\ref{sec:profile-rule}. If both shared-edge
+vertices have exterior neighbors, they have rows
+\((1,0,1,1)\) and \((1,1,0,1)\).
+If the ears share an entry, its row is
+\((0,1,1,0)\); otherwise the separate ear rows
+are \((0,1,1,2)\) and \((2,1,1,0)\).
+Indeed the port is the unique closest vertex at
+height one in each separate case. The distance to
+the opposite ear is at least two, and the row
+table fixes it. All exterior seed distances are
+between one and four. The complete seed test
+\ttid{Diamond.two_shoulders_excluded} excludes
+both row sets, indexed \((4,8,10)\) and \((5,8,10,11)\).
+Thus only one shared-edge vertex, say 1, has an
+exterior neighbor. Every exterior point now has
+offset one at 2.
+
+If the ears share an exterior neighbor, they are
+false twins and all exterior points have equal
+distances to them. Combined with the offset at
+2, only \((0,0,1,0),(0,1,1,0),(1,0,1,1)\) are
+possible. The first fails at height one by
+adjacent attachment, and at higher heights by
+\ttid{Diamond.shared_ear_excludes_joint_shoulder}.
+The remaining two types are singletons at anchor
+\(0,1,2\), and can be extended to 0 and 1.
+The remaining two core vertices are adjacent,
+so these three unique paths give at most six marks.
+
+Assume now the ear entries are distinct.
+\ttid{Diamond.distinct_ears_seed} checks the
+three exterior seed distances, leaving the
+six arrays of \ttid{seedEdges}, using row
+indices \((5,8,11)\).
+\ttid{Diamond.distinct_ear_profiles} checks each
+extension whose row has offset one at 2,
+using triangles, strict four-sets and exact
+same-path distances to the seed relative to
+each of the anchors \(0,1,2\) and \(1,2,3\).
+The allowed rows are listed here:
+\[
+\begin{array}{c|c|c|c}
+ &\text{row}&(0,1,2)\text{ type}&(1,2,3)\text{ type}\\
+\hline
+ L&(0,1,1,2)&0&12\\
+ R&(2,1,1,0)&12&3\\
+ C&(1,0,1,1)&1&1\\
+ X&(0,0,1,1)&01&1\\
+ Y&(1,0,1,0)&1&13\\
+ J&(0,1,1,0)&0&3
+\end{array}
+\]
+A first \(J\) cannot occur at height one or
+two. At greater height a descent to one of
+its closest ears must use an \(L\) or \(R\)
+predecessor, since the closest set can only
+increase on the reverse ascent. The two-point
+test \ttid{Diamond.no_later_joint_ear_type}
+excludes these edges using their specified
+distance one. All the extension results
+apply at arbitrary heights by
+Section~\ref{sec:profile-rule}.
+
+From the left anchor, the singleton paths
+include 0 and 1. The double \(12\) path
+starts at 3 and extends to 2 as its only
+first step into that type. The \(X\) path
+is the fourth path of this cover, so
+eight marks force at least two vertices
+in \(X\). The reflected cover forces
+at least two in \(Y\). The singleton path
+at 1 in the right anchor is \(C\cup X\)
+(with its root), and that in the left
+anchor is \(C\cup Y\). Both ascend along
+the same \(C\) prefix and then enter
+\(X,Y\) at the same height \(s\ge2\),
+since closest sets in the core cannot
+shrink and each singleton path has one
+point per layer.
+
+Let \(w\) be their last common point
+at height \(s-1\), \(w'\) its predecessor
+(or 1 at \(s=2\)), \(x,y\) the first
+\(X,Y\) points and \(x',y'\) their
+successors, which exist by the count.
+The first points share \(w\) as a neighbor,
+and \ttid{Diamond.double_track_start_distance_ne_two}
+excludes distance two by the two-extension
+metric test. Therefore \(xy\) is an edge.
+The double path \(X\) also has an \(L\)
+predecessor \(l\) of height \(s-1\) by the
+anchor lemma. The \(Y\) path similarly
+has an \(R\) predecessor \(r\).
+
+Consider \(w,y,l,x'\) in the neighborhood
+of \(x\). They contain the edge \(wy\).
+The row distances to ear 0 exclude \(ly\);
+height differences exclude \(x'w,x'l\);
+the ear 3 coordinate excludes \(x'y\).
+To avoid a general position four-set
+one needs the edge \(wl\). Similarly
+one needs \(wr\).
+Now \(w',l,r,x\) are neighbors of \(w\).
+The ear coordinates exclude \(lr,w'l,w'r,rx\),
+and the height difference excludes \(w'x\).
+They have just the edge \(lx\), giving
+a forbidden four-set. This eliminates
+the diamond at arbitrary order.
