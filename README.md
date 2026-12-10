@@ -29,4 +29,4 @@ CaDiCaL returns exit code 20 for UNSAT. Replace the case name with any manifest 
 
 The remaining control scripts in `experiments/` check the finite tables, pinned graphs, and order-nine examples.
 
-The original LRAT files are in the separate submission archives. To replay their exact bytes, place the ZIPs in `experiments/certificates/` and run `python experiments/reproduce.py replay`. The [logs](experiments/verification) record both checkers and the controls. The [Lean statement index](supplement/LEAN-STATEMENTS.md) gives the scope of the formal checks. The graph reductions are proved in the paper.
+Download the nine original certificate ZIPs from the [reproducibility release](https://github.com/Dingmao-wx/mutual-visibility-gp3/releases/tag/artifact-2026-12-08). Place them in `experiments/certificates/` and run `python experiments/reproduce.py replay` to verify the archived bytes. The [logs](experiments/verification) record both checkers and the controls. The [Lean statement index](supplement/LEAN-STATEMENTS.md) gives the scope of the formal checks. The graph reductions are proved in the paper.
